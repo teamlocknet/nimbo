@@ -55,6 +55,11 @@ sudo
 pipewire
 pipewire-pulse
 wireplumber
+# Bus de sesión para los servicios de usuario. Sin él WirePlumber muere al arrancar ("Cannot
+# autolaunch D-Bus without X11 $DISPLAY") y solo queda "Dummy Output" (VM, 28-nov). Es
+# "Recomienda" de pipewire-bin. rtkit, el otro "Recomienda", se deja fuera: es un servicio
+# más del sistema y solo sube la prioridad del audio.
+dbus-user-session
 xfce4-pulseaudio-plugin
 pavucontrol
 xfce4-power-manager
