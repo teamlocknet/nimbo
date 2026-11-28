@@ -25,7 +25,10 @@ falla() { echo "  FALLA $*"; fallos=$((fallos + 1)); }
 echo "== paquetes de sonido y energía"
 # pipewire-pulse: Firefox y el control de volumen hablan el protocolo de PulseAudio.
 # pavucontrol: el mezclador que abre el control de volumen. upower: la batería.
-for p in pipewire pipewire-pulse wireplumber xfce4-pulseaudio-plugin pavucontrol \
+# dbus-user-session: sin bus de sesión para los servicios de usuario, WirePlumber muere al
+# arrancar ("Cannot autolaunch D-Bus without X11 $DISPLAY") y solo queda "Dummy Output" (visto
+# en la VM el 28-nov). Es "Recomienda" de pipewire-bin, y la receta no instala recomendados.
+for p in pipewire pipewire-pulse wireplumber dbus-user-session xfce4-pulseaudio-plugin pavucontrol \
          xfce4-power-manager xfce4-power-manager-plugins upower; do
     grep -qx "$p" "$LISTA" && ok "lista $p" || falla "desktop.list.chroot no incluye $p"
 done
