@@ -89,6 +89,21 @@ for d in xfce4-web-browser xfce4-mail-reader; do
     tiene "$APPS/$d.desktop" 'NoDisplay=true' && ok "$d oculto en el menú" || falla "$d sigue en el menú"
 done
 
+echo "== bienvenida en el escritorio (28-nov)"
+# Para reabrir el manual sin buscarlo en el menú. /etc/skel se copia al crear cada usuario (el
+# live y el del instalador). Sin xdg-user-dirs en la ISO, el escritorio es ~/Desktop. Ejecutable,
+# como los lanzadores del instalador en el live (0160-nimbo-instalador).
+BIEN="$INC/etc/skel/Desktop/nimbo-bienvenida.desktop"
+if [ -f "$BIEN" ]; then
+    [ -x "$BIEN" ] && ok "icono de la bienvenida ejecutable" || falla "el icono de la bienvenida no es ejecutable"
+    tiene "$BIEN" 'Exec=nimbo-bienvenida' && ! tiene "$BIEN" '--inicio' \
+        && ok "abre la bienvenida siempre (sin --inicio)" || falla "el icono no abre nimbo-bienvenida"
+    versionado "$BIEN" && ok "versionado etc/skel/Desktop/nimbo-bienvenida.desktop" \
+        || falla "git ignora etc/skel/Desktop/nimbo-bienvenida.desktop"
+else
+    falla "falta $BIEN"
+fi
+
 echo "== versionados (el .gitignore de live-build ignora includes.chroot y toda carpeta local/)"
 for f in "$XFCONF"/xfce4-panel.xml "$XFCONF"/xfce4-keyboard-shortcuts.xml "$XFCONF"/xfce4-desktop.xml \
          "$APPS"/firefox-esr.desktop "$APPS"/xfce4-web-browser.desktop "$APPS"/xfce4-mail-reader.desktop; do
