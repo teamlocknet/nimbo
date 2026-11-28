@@ -23,6 +23,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LB="$(cd "$HERE/.." && pwd)"
+REPO="$(cd "$LB/../.." && pwd)"
 INC="$LB/config/includes.chroot"
 LISTA="$LB/config/package-lists/desktop.list.chroot"
 XFCONF="$INC/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml"
@@ -32,6 +33,7 @@ fallos=0
 ok()    { echo "  ok    $*"; }
 falla() { echo "  FALLA $*"; fallos=$((fallos + 1)); }
 tiene() { [ -f "$1" ] && grep -Fq -- "$2" "$1"; }
+versionado() { git -C "$REPO" check-ignore -q "$1" && return 1 || return 0; }
 
 echo "== aplicaciones para abrir archivos"
 for p in mousepad evince ristretto; do
@@ -85,6 +87,12 @@ else
 fi
 for d in xfce4-web-browser xfce4-mail-reader; do
     tiene "$APPS/$d.desktop" 'NoDisplay=true' && ok "$d oculto en el menú" || falla "$d sigue en el menú"
+done
+
+echo "== versionados (el .gitignore de live-build ignora includes.chroot y toda carpeta local/)"
+for f in "$XFCONF"/xfce4-panel.xml "$XFCONF"/xfce4-keyboard-shortcuts.xml "$XFCONF"/xfce4-desktop.xml \
+         "$APPS"/firefox-esr.desktop "$APPS"/xfce4-web-browser.desktop "$APPS"/xfce4-mail-reader.desktop; do
+    versionado "$f" && ok "versionado ${f#"$INC"/}" || falla "git ignora ${f#"$INC"/}: no llegaría a la ISO"
 done
 
 echo
