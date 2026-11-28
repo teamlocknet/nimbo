@@ -123,12 +123,31 @@ def test_inicio_ya_visto_sale_sin_abrir_ventana(sin_gtk, tmp_path, monkeypatch):
     assert cli.main(["--inicio"]) == 0
 
 
+def test_inicio_solo_la_primera_vez(monkeypatch, tmp_path):
+    # Como el recorrido de Fedora: al abrirse sola queda marcada como vista; la casilla
+    # «Mostrar al iniciar sesión» es para quien quiera seguir viéndola.
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    abiertas = []
+    monkeypatch.setattr(cli, "abrir_ventana", lambda: abiertas.append(1) or 0)
+    cli.main(["--inicio"])
+    cli.main(["--inicio"])
+    assert abiertas == [1]
+    assert not estado.debe_mostrarse({"XDG_CONFIG_HOME": str(tmp_path)})
+
+
+def test_desde_el_menu_no_cambia_la_casilla(monkeypatch, tmp_path):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    monkeypatch.setattr(cli, "abrir_ventana", lambda: 0)
+    cli.main([])
+    assert estado.debe_mostrarse({"XDG_CONFIG_HOME": str(tmp_path)})
+
+
 def test_abre_la_ventana(monkeypatch, tmp_path):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     abiertas = []
     monkeypatch.setattr(cli, "abrir_ventana", lambda: abiertas.append(1) or 0)
-    assert cli.main([]) == 0
     assert cli.main(["--inicio"]) == 0
+    assert cli.main([]) == 0
     assert abiertas == [1, 1]
 
 

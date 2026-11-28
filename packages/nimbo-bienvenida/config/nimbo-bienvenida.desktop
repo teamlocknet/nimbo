@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Bienvenida y manual
+Name[en]=Welcome and manual
+Comment=Recorrido por nimbo: para qué sirve y cómo usar cada herramienta
+Comment[en]=Tour of nimbo: what it is for and how to use each tool
+Exec=nimbo-bienvenida
+Icon=security-high
+Terminal=false
+Categories=System;Documentation;

@@ -1,0 +1,28 @@
+Source: nimbo-bienvenida
+Section: doc
+Priority: optional
+Maintainer: Juan José Duque <jd1020157@gmail.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-setuptools,
+ python3-pytest,
+Standards-Version: 4.6.2
+Homepage: https://github.com/teamlocknet/nimbo
+Rules-Requires-Root: no
+
+Package: nimbo-bienvenida
+Architecture: all
+Depends:
+ ${python3:Depends},
+ ${misc:Depends},
+ python3-gi,
+ gir1.2-gtk-3.0,
+Description: recorrido de bienvenida y manual de usuario de nimbo
+ Al iniciar sesion por primera vez abre un recorrido de varias paginas, al
+ estilo del de Fedora, que explica en lenguaje sencillo para que sirve nimbo
+ y como usar cada modulo: disco cifrado, red a demanda, navegacion segura y
+ Tor, auditoria con evidencia, red privada del equipo y actualizacion sin
+ internet. Se vuelve a abrir desde el menu. No usa la red.
