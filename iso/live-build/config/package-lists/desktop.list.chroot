@@ -46,6 +46,14 @@ lightdm-gtk-greeter
 user-setup
 sudo
 
+# --- Abrir archivos con doble clic (28-nov) ---
+# Sin ellos Thunar no tiene con qué abrir un texto, un PDF o una imagen. Medido en bookworm
+# con recommends=false: mousepad + ristretto, 16 paquetes; evince, 62 (atril, 149). Ninguno
+# arranca solo: no suben la RAM en reposo.
+mousepad
+evince
+ristretto
+
 # --- Fuente base (X necesita ≥1 fuente; mínima y determinista) ---
 fonts-dejavu-core
 
