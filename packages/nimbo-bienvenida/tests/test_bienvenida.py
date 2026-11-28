@@ -12,8 +12,11 @@ import pytest
 
 from nimbo_bienvenida import cli, contenido, estado
 
-RAIZ = pathlib.Path(__file__).resolve().parents[1]
-SRC = RAIZ / "src" / "nimbo_bienvenida"
+# El código se busca desde el módulo importado y el paquete subiendo hasta debian/control:
+# al construir el .deb, pybuild copia los tests a .pybuild/<python>/build, sin src/, config/
+# ni debian/ al lado (build-iso del 28-nov falló así, y el test de red pasaba en vacío).
+SRC = pathlib.Path(cli.__file__).resolve().parent
+RAIZ = next(d for d in pathlib.Path(__file__).resolve().parents if (d / "debian" / "control").is_file())
 
 # Órdenes que la ISO trae de verdad. El texto no puede enseñar otras.
 ORDENES_DE_LA_ISO = {
@@ -155,7 +158,9 @@ def test_abre_la_ventana(monkeypatch, tmp_path):
 
 def test_ningun_modulo_usa_la_red():
     prohibidos = {"socket", "urllib", "http", "requests", "ftplib", "smtplib", "ssl"}
-    for f in SRC.glob("*.py"):
+    ficheros = sorted(SRC.glob("*.py"))
+    assert {f.name for f in ficheros} >= {"cli.py", "contenido.py", "estado.py", "ventana.py"}
+    for f in ficheros:
         for nodo in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
             if isinstance(nodo, ast.Import):
                 nombres = [a.name for a in nodo.names]
