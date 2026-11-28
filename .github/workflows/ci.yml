@@ -81,6 +81,8 @@ jobs:
             apt: ""
           - modulo: nimbo-net
             apt: ""   # ejecutor simulado: ni wg ni ip en los tests
+          - modulo: nimbo-bienvenida
+            apt: ""   # sin pantalla: la ventana GTK no se importa en los tests
     steps:
       - name: Checkout
         uses: actions/checkout@v7

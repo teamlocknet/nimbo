@@ -34,7 +34,7 @@ if [ -f "$LISTA" ]; then
 else
     falla "falta $LISTA"
 fi
-for m in nimbo-audit nimbo-red nimbo-update-offline nimbo-nav nimbo-net; do
+for m in nimbo-audit nimbo-red nimbo-update-offline nimbo-nav nimbo-net nimbo-bienvenida; do
     printf '%s\n' "$MODULOS" | grep -qx "$m" && ok "lista $m" || falla "la lista no incluye $m"
 done
 for m in $MODULOS; do
