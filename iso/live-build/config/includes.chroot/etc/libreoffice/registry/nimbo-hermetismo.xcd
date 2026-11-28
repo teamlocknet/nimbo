@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  nimbo-hermetismo.xcd: capa de configuración de sistema de LibreOffice (28-nov).
+  /usr/lib/libreoffice/share/registry enlaza aquí y LibreOffice lee todos los .xcd del
+  directorio; Debian no marca estos ficheros como conffile.
+
+  - BlockUntrustedRefererLinks: no descarga imágenes enlazadas a internet al abrir un
+    documento. Una imagen remota avisa de quién abre el documento y desde dónde (web bug).
+    oor:finalized impide que el usuario lo reactive.
+  - CrashReport: el LibreOffice de Debian no trae el envío de fallos; queda escrito igual.
+-->
+<oor:data xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:oor="http://openoffice.org/2001/registry">
+  <dependency file="main"/>
+  <oor:component-data oor:package="org.openoffice.Office" oor:name="Common">
+    <node oor:name="Security">
+      <node oor:name="Scripting">
+        <prop oor:name="BlockUntrustedRefererLinks" oor:finalized="true">
+          <value>true</value>
+        </prop>
+      </node>
+    </node>
+    <node oor:name="Misc">
+      <prop oor:name="CrashReport">
+        <value>false</value>
+      </prop>
+    </node>
+  </oor:component-data>
+</oor:data>

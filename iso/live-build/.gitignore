@@ -90,6 +90,8 @@ config/includes.chroot/**
 # menú que sustituyen por ID a las de Debian (/usr/local/share/applications). Así no se modifica
 # ningún conffile de Debian. La excepción de usr/local/ va después de `local/`, más abajo.
 !config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/*.xml
+# 28-nov: LibreOffice sin imágenes remotas (capa de configuración de sistema).
+!config/includes.chroot/etc/libreoffice/registry/nimbo-hermetismo.xcd
 #
 # EXCEPCIÓN 3 (Paso 3A / vuelta 1C): hooks propios de live-build (los ejecuta desde
 # config/hooks/normal|live/*.binary). Versionamos EXPLÍCITO el normalizador de
