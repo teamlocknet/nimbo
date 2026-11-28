@@ -46,6 +46,14 @@ lightdm-gtk-greeter
 user-setup
 sudo
 
+# --- Abrir archivos con doble clic (28-nov) ---
+# Sin ellos Thunar no tiene con qué abrir un texto, un PDF o una imagen. Medido en bookworm
+# con recommends=false: mousepad + ristretto, 16 paquetes; evince, 62 (atril, 149). Ninguno
+# arranca solo: no suben la RAM en reposo.
+mousepad
+evince
+ristretto
+
 # --- Sonido y energía (28-nov) ---
 # Sin servidor de sonido la ISO no sonaba (solo traía libasound2). PipeWire, con su capa de
 # PulseAudio (Firefox y el control de volumen hablan ese protocolo) y WirePlumber. Los huecos
