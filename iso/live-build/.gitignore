@@ -86,6 +86,10 @@ config/includes.chroot/**
 !config/includes.chroot/etc/initramfs-tools/hooks/nimbo-cryptsetup-honesto
 !config/includes.chroot/etc/initramfs-tools/scripts/local-top/nimbo-aviso-ram
 !config/includes.chroot/usr/lib/nimbo/initramfs/cryptsetup-envoltorio
+# 28-nov: escritorio usable. Barra, atajos e iconos del usuario nuevo (/etc/skel) y entradas de
+# menú que sustituyen por ID a las de Debian (/usr/local/share/applications). Así no se modifica
+# ningún conffile de Debian. La excepción de usr/local/ va después de `local/`, más abajo.
+!config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/*.xml
 #
 # EXCEPCIÓN 3 (Paso 3A / vuelta 1C): hooks propios de live-build (los ejecuta desde
 # config/hooks/normal|live/*.binary). Versionamos EXPLÍCITO el normalizador de
@@ -108,3 +112,5 @@ config/hooks/**
 # ADR-007 / H-001: initrd generado sobre tmpfs (independiente del FS del anfitrión).
 !config/hooks/normal/9990-nimbo-initrd-tmpfs.hook.chroot
 local/
+!config/includes.chroot/usr/local/
+!config/includes.chroot/usr/local/share/applications/*.desktop

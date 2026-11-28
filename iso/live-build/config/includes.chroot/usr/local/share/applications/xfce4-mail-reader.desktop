@@ -1,0 +1,8 @@
+# Oculta en el menú la entrada de Xfce "Lector de correo" (por ID, desde /usr/local/share).
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Lector de correo
+Exec=exo-open --launch MailReader %u
+Icon=org.xfce.mailreader
+NoDisplay=true
