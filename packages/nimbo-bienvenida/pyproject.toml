@@ -1,0 +1,28 @@
+# MÍNIMOS = VERSIONES DE BOOKWORM (ADR-005), igual que los demás módulos.
+# Solo biblioteca estándar + GTK 3 de Debian (python3-gi, gir1.2-gtk-3.0), que no se declara
+# aquí: llega por debian/control. Los tests no importan GTK.
+[build-system]
+requires = ["setuptools>=66"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nimbo-bienvenida"
+version = "0.1.0"
+description = "Recorrido de bienvenida y manual de usuario de nimbo (ADR-022). Sin red."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.2"]   # python3-pytest 7.2.1 en bookworm (ADR-005)
+
+[project.scripts]
+nimbo-bienvenida = "nimbo_bienvenida.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

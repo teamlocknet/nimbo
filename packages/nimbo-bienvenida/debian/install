@@ -1,0 +1,2 @@
+config/nimbo-bienvenida.desktop usr/share/applications/
+config/nimbo-bienvenida-inicio.desktop etc/xdg/autostart/
