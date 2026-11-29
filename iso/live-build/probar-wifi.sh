@@ -1,5 +1,5 @@
 #!/bin/sh
-# probar-wifi.sh — Wi-Fi a demanda (ADR-023) dentro de la VM, live o instalada.
+# probar-wifi.sh — Wi-Fi y Bluetooth a demanda (ADR-023) dentro de la VM, live o instalada.
 #
 # NO se hornea en la ISO. Viaja en el disco de herramientas del arnés
 # (`install-in-qemu.sh arrancar`); dentro del guest, en una terminal:
@@ -10,6 +10,11 @@
 # se conecta a él. Se comprueba: radios apagadas al arrancar y al aparecer, que se encienden
 # desde NetworkManager, MAC aleatoria (distinta de la de la tarjeta y en cada conexión), sin
 # comprobación de conectividad ni nombre del equipo, y que el cable sigue siendo de nimbo-red.
+#
+# Bluetooth: si el disco de herramientas trae `btvirt` (de bluez-test-tools, la misma versión que
+# bluez; el arnés lo copia si existe iso/live-build/btvirt-prueba), crea un adaptador de mentira
+# y comprueba que nace con la radio bloqueada, que Blueman no la enciende y que se enciende solo
+# al desbloquearla.
 #
 # La contraseña del punto de acceso la genera este script al azar y no se imprime nunca
 # (CLAUDE.md §5.7). Salida por pantalla y por la consola serie (el arnés la guarda en el host),
@@ -34,6 +39,8 @@ limpiar() {
     nmcli connection delete "$CL_CON" >/dev/null 2>&1 || true
     nmcli radio wifi off >/dev/null 2>&1 || true
     modprobe -r mac80211_hwsim 2>/dev/null || true
+    [ -n "${BTVIRT_PID:-}" ] && kill "$BTVIRT_PID" 2>/dev/null || true
+    rm -f /tmp/nimbo-btvirt
 }
 trap limpiar EXIT
 
@@ -127,6 +134,37 @@ else
         && ko "NetworkManager tomó el cable tras nimbo-red on" || ok "NetworkManager no toca el cable levantado por nimbo-red"
     timeout 30 nimbo-red off >/dev/null 2>&1 && ok "nimbo-red off" || ko "nimbo-red off falló"
     rm -f /tmp/nimbo-red-on.txt
+fi
+
+sec "6. Bluetooth (adaptador de mentira con btvirt)"
+DIR="$(dirname "$0")"
+radio_bt() { for r in /sys/class/rfkill/rfkill*; do
+    [ -e "$r/type" ] && [ "$(cat "$r/type")" = bluetooth ] && cat "$r/soft" && return; done; }
+powered() { bluetoothctl show 2>/dev/null | awk '/Powered:/{print $2}'; }
+if [ ! -f "$DIR/btvirt" ]; then p "  INFO   sin btvirt en el disco de herramientas: se salta"
+else
+    [ "$(systemctl is-active bluetooth 2>&1)" = active ] && ok "bluetoothd activo, en reposo" || ko "bluetooth.service: $(systemctl is-active bluetooth 2>&1)"
+    cp "$DIR/btvirt" /tmp/nimbo-btvirt && chmod 755 /tmp/nimbo-btvirt
+    modprobe hci_vhci
+    /tmp/nimbo-btvirt -l1 >/dev/null 2>&1 & BTVIRT_PID=$!
+    hay_bt() { [ -n "$(radio_bt)" ]; }
+    if espera 15 hay_bt; then
+        ok "aparece un adaptador Bluetooth"
+        [ "$(radio_bt)" = 1 ] && ok "nace con la radio bloqueada" || ko "nace con la radio sin bloquear"
+        p "         (12 s para que Blueman, si está en la sesión, intente encenderlo)"
+        sleep 12
+        [ "$(radio_bt)" = 1 ] && ok "Blueman no la encendió" || ko "alguien desbloqueó la radio Bluetooth"
+        [ "$(powered)" != yes ] && ok "adaptador apagado (Powered: $(powered))" || ko "el adaptador está encendido"
+        rfkill unblock bluetooth
+        n=0; while [ "$(powered)" != yes ] && [ "$n" -lt 10 ]; do
+            bluetoothctl power on >/dev/null 2>&1; sleep 1; n=$((n+1)); done
+        [ "$(powered)" = yes ] && ok "al desbloquearla, se enciende" || ko "no se enciende tras desbloquear (Powered: $(powered))"
+        rfkill block bluetooth
+        sleep 2
+        [ "$(radio_bt)" = 1 ] && ok "se vuelve a apagar" || ko "no se apaga"
+    else ko "btvirt no creó ningún adaptador"; fi
+    kill "$BTVIRT_PID" 2>/dev/null; BTVIRT_PID=""
+    modprobe -r hci_vhci 2>/dev/null || true
 fi
 
 p ""

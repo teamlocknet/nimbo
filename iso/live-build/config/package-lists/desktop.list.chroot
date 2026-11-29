@@ -109,6 +109,14 @@ firmware-iwlwifi
 firmware-atheros
 firmware-brcm80211
 firmware-realtek
+# Bluetooth (ADR-023): BlueZ y Blueman (applet en la barra). La radio arranca bloqueada por el
+# núcleo (la misma capa que el Wi-Fi) y Blueman no la enciende al iniciar sesión
+# (90_nimbo-bluetooth.gschema.override). libspa-0.2-bluetooth: auriculares con PipeWire (en vez
+# de pulseaudio-module-bluetooth, el «Recomienda» de Blueman). bluez-obexd llega como
+# dependencia de Blueman (envío de archivos), solo arranca si alguien lo usa.
+bluez
+blueman
+libspa-0.2-bluetooth
 
 # --- Fuente base (X necesita ≥1 fuente; mínima y determinista) ---
 fonts-dejavu-core

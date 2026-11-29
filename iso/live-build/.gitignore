@@ -37,6 +37,8 @@ nimbo-install-*-tpmstate/
 # Credenciales GENERADAS para pruebas (keyslot LUKS de prueba, Paso 4 / H-002). Regla del
 # proyecto: ninguna credencial entra al repo, ni de prueba.
 .clave-prueba-*
+# btvirt de bluez-test-tools para probar el Bluetooth en la VM (ADR-023): binario de Debian, no se versiona.
+btvirt-prueba
 # Mediciones automáticas de desbloqueo (medir-desbloqueo.sh): capturas y CSV regenerables.
 medicion-desbloqueo-*/
 
@@ -98,6 +100,7 @@ config/includes.chroot/**
 !config/includes.chroot/etc/NetworkManager/conf.d/nimbo.conf
 !config/includes.chroot/etc/modprobe.d/nimbo-radios.conf
 !config/includes.chroot/etc/systemd/system/NetworkManager.service.d/nimbo-radios.conf
+!config/includes.chroot/usr/share/glib-2.0/schemas/90_nimbo-bluetooth.gschema.override
 #
 # EXCEPCIÓN 3 (Paso 3A / vuelta 1C): hooks propios de live-build (los ejecuta desde
 # config/hooks/normal|live/*.binary). Versionamos EXPLÍCITO el normalizador de

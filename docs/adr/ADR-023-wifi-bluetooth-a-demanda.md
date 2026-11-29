@@ -49,9 +49,16 @@ VM) · **Dueño:** Juan José (núcleo) · **Corrige:** [ADR-018](ADR-018-firmwa
    - NetworkManager arranca con el Wi-Fi desactivado (drop-in que reescribe su estado).
 6. **`polkitd` y `pkexec` en el sistema instalado** (antes `nimbo-final.sh` purgaba `polkitd`):
    NetworkManager y nm-applet lo exigen; `pkexec` lo usa `xfce4-power-manager` para el brillo.
-7. **Bluetooth** (PR aparte, mismo ADR): BlueZ + Blueman, servicio en reposo con la radio
-   apagada (`AutoEnable=false` y la misma capa del núcleo). Si el applet de Blueman empuja la RAM
-   por encima de ~470 MiB, se abre desde el menú y no arranca solo en la barra.
+7. **Bluetooth** (mismo PR, decisión de Juan José del 29-nov): BlueZ + Blueman y
+   `libspa-0.2-bluetooth` (auriculares con PipeWire). `bluetoothd` queda en reposo con la radio
+   bloqueada por la misma capa del núcleo. **Hallazgo:** sin configurar, Blueman trata
+   `auto-power-on` como `True` y, con su regla de polkit (grupos `sudo` y `netdev` sin
+   contraseña), desbloquea la radio al iniciar sesión. Se fija a `false` con
+   `90_nimbo-bluetooth.gschema.override`, compilado en el hook 0110 con `--strict`
+   (determinista: mismo `gschemas.compiled` en dos compilaciones). `bluetoothd` solo atiende al
+   grupo `bluetooth`: Calamares lo añade al usuario. `/etc/bluetooth/main.conf` (conffile de
+   Debian) no se toca. Si el applet de Blueman empuja la RAM por encima de ~470 MiB, se abre
+   desde el menú y no arranca solo en la barra.
 
 Se dejan fuera a propósito `modemmanager` y `ppp` («Recomienda» de NetworkManager).
 
@@ -64,6 +71,7 @@ Se dejan fuera a propósito `modemmanager` y `ppp` («Recomienda» de NetworkMan
 | RAM | `measure-ram-in-qemu.sh` | < 500 MB |
 | Reproducible | `repro-verify` | MATCH ×2 |
 | Wi-Fi de punta a punta | VM instalada con `mac80211_hwsim` (dos radios: una como punto de acceso del propio NetworkManager, la otra se conecta) | Radios bloqueadas al arrancar; conecta tras encenderlas; MAC distinta de la real |
+| Bluetooth sin hardware | `btvirt` (de `bluez-test-tools`, misma versión que `bluez`; solo en el disco de herramientas) | Nace bloqueado; Blueman no lo enciende; se enciende al desbloquearlo |
 | El cable sigue igual | `sudo nimbo-red on` en la misma VM | DHCP por cable como antes; NetworkManager no toca la interfaz |
 | Instalado | `verificar-instalado.sh` | 0 fallos, `polkitd` presente |
 
