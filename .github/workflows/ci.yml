@@ -149,5 +149,8 @@ jobs:
       - name: LibreOffice en español y sin imágenes remotas
         run: ./iso/live-build/tests/test-ofimatica.sh
 
+      - name: Wi-Fi a demanda con radios apagadas al arrancar (ADR-023)
+        run: ./iso/live-build/tests/test-wifi.sh
+
       - name: Verificador de hardening 3B.2 con raíz falsa (ADR-014)
         run: bash security/hardening/3b2/pruebas/test-verify-hardening.sh
