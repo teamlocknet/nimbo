@@ -24,6 +24,7 @@ MODPROBE="$INC/etc/modprobe.d/nimbo-radios.conf"
 NM_DROPIN="$INC/etc/systemd/system/NetworkManager.service.d/nimbo-radios.conf"
 HOOK="$SRC/config/hooks/normal/0110-nimbo-radios.hook.chroot"
 BT_OVERRIDE="$INC/usr/share/glib-2.0/schemas/90_nimbo-bluetooth.gschema.override"
+BT_AUTOSTART="$INC/etc/skel/.config/autostart/blueman.desktop"
 
 fallos=0
 ok()    { echo "  ok    $*"; }
@@ -111,12 +112,17 @@ grep -qx pulseaudio-module-bluetooth "$LISTA" && falla "pulseaudio-module-blueto
     && ok "Blueman no enciende el Bluetooth al iniciar sesión" || falla "falta auto-power-on=false para Blueman"
 grep -q 'glib-compile-schemas' "$HOOK" 2>/dev/null && ok "el hook 0110 compila los esquemas" \
     || falla "el hook 0110 no compila los esquemas (el override no tendría efecto)"
+# RAM (29-nov): con blueman-applet en la sesión la ISO medía 499–507 MiB (techo 500); el applet
+# solo, 51 MB. No arranca solo: se abre desde el menú. Se oculta con una copia en el autostart del
+# usuario nuevo (/etc/skel), sin tocar el conffile /etc/xdg/autostart/blueman.desktop.
+grep -qx 'Hidden=true' "$BT_AUTOSTART" 2>/dev/null && ok "blueman-applet no arranca solo (RAM)" \
+    || falla "falta /etc/skel/.config/autostart/blueman.desktop con Hidden=true"
 # bluetoothd solo atiende al grupo bluetooth (dbus-1/system.d/bluetooth.conf).
 grep -Eq '^ +- bluetooth$' "$INC/etc/calamares/modules/users.conf" \
     && ok "el usuario instalado entra en el grupo bluetooth" || falla "users.conf no añade el grupo bluetooth"
 
 echo "== versionado (el .gitignore de live-build ignora includes.chroot/**)"
-for f in "$NM_CONF" "$MODPROBE" "$NM_DROPIN" "$HOOK" "$BT_OVERRIDE"; do
+for f in "$NM_CONF" "$MODPROBE" "$NM_DROPIN" "$HOOK" "$BT_OVERRIDE" "$BT_AUTOSTART"; do
     if [ ! -f "$f" ]; then falla "no existe ${f#"$REPO"/}"
     elif versionado "$f"; then ok "versionado ${f#"$SRC"/}"
     else falla "ignorado por git: ${f#"$REPO"/}"; fi
