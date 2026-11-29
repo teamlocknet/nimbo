@@ -14,8 +14,11 @@
 #     - reportbug / apport / whoopsie : NO instalados (whoopsie/apport son de Ubuntu).
 #     - systemd-timesyncd  : NO instalado  -> cero NTP saliente a vendors.
 #     - systemd-resolved   : NO instalado  -> sin DNS-fallback (8.8.8.8) de vendor.
-#     - avahi-daemon/cups/exim4/postfix/openssh-server/NetworkManager/unattended-upgrades:
+#     - avahi-daemon/cups/exim4/postfix/openssh-server/unattended-upgrades:
 #       NO instalados -> sin mDNS, sin listeners de red, sin MTA, sin auto-update.
+#     - NetworkManager (desde ADR-023, 29-nov): SÍ, solo para el Wi-Fi, con las radios
+#       apagadas al arrancar y sin comprobación de conectividad (conf.d/nimbo.conf). En
+#       reposo no sale nada; lo mide verify-hermetismo-in-qemu.sh.
 #   El ÚNICO canal de "phone home" en reposo que SÍ trae el base son los timers de apt:
 #   apt-daily.timer / apt-daily-upgrade.timer -> `apt.systemd.daily update|install`, que
 #   incluso llaman `apt-helper wait-online` y salen al mirror. Y su ruta GEMELA por cron:

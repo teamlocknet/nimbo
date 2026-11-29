@@ -1,0 +1,16 @@
+#!/bin/sh
+# 0110-nimbo-radios.hook.chroot — radios apagadas en cada arranque (ADR-023).
+#
+# Corre en build-time DENTRO del chroot. Determinista: solo crea symlinks.
+#
+# El núcleo crea cada radio bloqueada (/etc/modprobe.d/nimbo-radios.conf), pero
+# systemd-rfkill guarda el estado de cada radio al apagar y lo restaura al arrancar: un Wi-Fi
+# encendido ayer volvería encendido hoy. Se enmascara (servicio y socket) con symlinks
+# EXPLÍCITOS, como 0100-nimbo-hermetismo. Persiste al sistema instalado (va en el squashfs).
+set -e
+
+echo "P: [hook] radios — enmascarando systemd-rfkill (ADR-023)"
+for unit in systemd-rfkill.service systemd-rfkill.socket; do
+    ln -sf /dev/null "/etc/systemd/system/${unit}"
+    echo "P: [hook]   masked ${unit} -> /dev/null"
+done
