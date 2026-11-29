@@ -1,0 +1,8 @@
+# Oculta en el menú la entrada de Xfce "Navegador web" (por ID, desde /usr/local/share).
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Navegador web
+Exec=exo-open --launch WebBrowser %u
+Icon=org.xfce.webbrowser
+NoDisplay=true

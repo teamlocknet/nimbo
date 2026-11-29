@@ -140,5 +140,14 @@ jobs:
       - name: Módulos propios y 3B.2 en la receta, con una sola lista (ADR-020)
         run: ./iso/live-build/tests/test-modulos-en-receta.sh
 
+      - name: Escritorio usable (barra, atajos, navegador y visores)
+        run: ./iso/live-build/tests/test-escritorio-usable.sh
+
+      - name: Sonido y energía en la ISO; tarjeta de sonido en el arnés
+        run: ./iso/live-build/tests/test-sonido-energia.sh
+
+      - name: LibreOffice en español y sin imágenes remotas
+        run: ./iso/live-build/tests/test-ofimatica.sh
+
       - name: Verificador de hardening 3B.2 con raíz falsa (ADR-014)
         run: bash security/hardening/3b2/pruebas/test-verify-hardening.sh

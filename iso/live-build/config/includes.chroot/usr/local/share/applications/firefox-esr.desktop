@@ -1,0 +1,31 @@
+# Sustituye por ID (XDG_DATA_DIRS pone /usr/local/share delante de /usr/share) a la entrada de
+# Debian: una sola entrada de navegador, que dice que es el de nimbo. Las políticas de
+# nimbo-nav (/usr/lib/firefox-esr/distribution/policies.json) se aplican igual se abra como se
+# abra. Sin image/*: las imágenes las abre el visor.
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Navegador seguro
+Name[en]=Secure browser
+GenericName=Firefox ESR endurecido por nimbo
+GenericName[en]=Firefox ESR hardened by nimbo
+Comment=Navega sin telemetría y con las protecciones de nimbo. Para Tor, usa "Navegar por Tor"
+Comment[en]=Browse without telemetry and with nimbo's protections. For Tor, use "Navegar por Tor"
+Exec=/usr/lib/firefox-esr/firefox-esr %u
+Icon=firefox-esr
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/vnd.mozilla.xul+xml;application/rss+xml;application/rdf+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=firefox-esr
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=Nueva ventana
+Name[en]=New window
+Exec=/usr/lib/firefox-esr/firefox-esr --new-window
+
+[Desktop Action new-private-window]
+Name=Nueva ventana privada
+Name[en]=New private window
+Exec=/usr/lib/firefox-esr/firefox-esr --private-window

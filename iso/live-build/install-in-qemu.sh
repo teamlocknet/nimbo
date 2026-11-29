@@ -44,6 +44,9 @@
 # red privada sin salida a internet (solo DHCP); si se apaga la primera, la segunda se queda
 # sin red.
 #
+# SONIDO: la VM lleva una tarjeta HDA conectada al sonido del anfitrión si este tiene
+# PipeWire; NIMBO_AUDIO=pipewire|pa|no lo fuerza.
+#
 # AUTOMATIZACIÓN (evidencia): NIMBO_QEMU_MONITOR=<ruta.sock> expone el monitor de QEMU
 # (screendump, sendkey) y NIMBO_QEMU_SERIAL=<espec> sustituye la consola serie a fichero
 # (p. ej. unix:<ruta.sock>,server,nowait). Sin ellas, el arnés se comporta como antes.
@@ -187,6 +190,11 @@ qemu_base() {
     [ -n "${NIMBO_PCAP:-}" ] && echo ">> Captura: $NIMBO_PCAP (todo el tráfico del guest)"
     [ "${NIMBO_SIN_RED:-}" = 1 ] && echo ">> Red    : NINGUNA (-nic none, RNF-03)"
     [ -n "${NIMBO_RED_ENLACE:-}" ] && echo ">> Red    : enlace con otra VM ($NIMBO_RED_ENLACE, 127.0.0.1), sin internet"
+    local audio AUDIO_ARGS=()
+    audio="$(nimbo_audio_args)" || { echo "$audio"; exit 1; }
+    [ -n "$audio" ] && mapfile -t AUDIO_ARGS <<< "$audio"
+    if [ -n "$audio" ]; then echo ">> Sonido : tarjeta HDA conectada al sonido del anfitrión"
+    else echo ">> Sonido : sin tarjeta (NIMBO_AUDIO=pipewire|pa para tenerla)"; fi
     qemu-system-x86_64 \
         "${kvm[@]}" \
         "${MACHINE[@]}" -m "$mem" -smp 2 \
@@ -198,6 +206,7 @@ qemu_base() {
         ${NIMBO_QEMU_MONITOR:+-monitor unix:"$NIMBO_QEMU_MONITOR",server,nowait} \
         "${RED_ARGS[@]}" \
         "${TPM_ARGS[@]}" \
+        "${AUDIO_ARGS[@]}" \
         "$@"
 }
 

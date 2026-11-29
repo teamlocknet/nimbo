@@ -46,6 +46,46 @@ lightdm-gtk-greeter
 user-setup
 sudo
 
+# --- Abrir archivos con doble clic (28-nov) ---
+# Sin ellos Thunar no tiene con qué abrir un texto, un PDF o una imagen. Medido en bookworm
+# con recommends=false: mousepad + ristretto, 16 paquetes; evince, 62 (atril, 149). Ninguno
+# arranca solo: no suben la RAM en reposo.
+mousepad
+evince
+ristretto
+
+# --- Sonido y energía (28-nov) ---
+# Sin servidor de sonido la ISO no sonaba (solo traía libasound2). PipeWire, con su capa de
+# PulseAudio (Firefox y el control de volumen hablan ese protocolo) y WirePlumber. Los huecos
+# `pulseaudio` y `power-manager-plugin` ya están en la barra de Debian: faltaban los paquetes.
+# pavucontrol es el mezclador que abre el control de volumen; upower da la batería. Ninguno
+# abre puertos de red (lo comprueba verify-hermetismo-in-qemu.sh).
+pipewire
+pipewire-pulse
+wireplumber
+# Bus de sesión para los servicios de usuario. Sin él WirePlumber muere al arrancar ("Cannot
+# autolaunch D-Bus without X11 $DISPLAY") y solo queda "Dummy Output" (VM, 28-nov). Es
+# "Recomienda" de pipewire-bin. rtkit, el otro "Recomienda", se deja fuera: es un servicio
+# más del sistema y solo sube la prioridad del audio.
+dbus-user-session
+xfce4-pulseaudio-plugin
+pavucontrol
+xfce4-power-manager
+xfce4-power-manager-plugins
+upower
+
+# --- Ofimática (28-nov) ---
+# Writer, Calc e Impress, con la integración GTK3 (se ven como el resto del escritorio), los
+# menús en español y el corrector ortográfico. Sin el metapaquete `libreoffice`, sin Base y
+# sin Java. Medido en bookworm con recommends=false: 105 paquetes, ~395 MiB instalados.
+# Sin fugas: /etc/libreoffice/registry/nimbo-hermetismo.xcd (includes.chroot).
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-gtk3
+libreoffice-l10n-es
+hunspell-es
+
 # --- Fuente base (X necesita ≥1 fuente; mínima y determinista) ---
 fonts-dejavu-core
 

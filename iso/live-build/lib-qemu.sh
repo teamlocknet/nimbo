@@ -208,3 +208,20 @@ nimbo_red_args() {
     fi
     printf '%s\n' -nic user,model=virtio-net-pci
 }
+
+# Tarjeta de sonido del guest (28-nov). Sin ella el sistema no puede sonar aunque traiga
+# PipeWire. Una HDA de Intel (el driver snd_hda_intel ya va en el kernel de Debian) conectada
+# al sonido del anfitrión. NIMBO_AUDIO=pipewire|pa|no; por defecto, pipewire si el anfitrión
+# lo tiene ($XDG_RUNTIME_DIR/pipewire-0) y si no, sin tarjeta: QEMU no arranca con un backend
+# que no existe, y el arnés también se usa en WSL2. Es del arnés: no toca la ISO.
+nimbo_audio_args() {
+    local a="${NIMBO_AUDIO:-}"
+    if [ -z "$a" ]; then
+        if [ -e "${XDG_RUNTIME_DIR:-/nonexistent}/pipewire-0" ]; then a=pipewire; else a=no; fi
+    fi
+    case "$a" in
+        no) return 0 ;;
+        pipewire|pa) printf '%s\n' -audiodev "$a,id=snd0" -device intel-hda -device hda-duplex,audiodev=snd0 ;;
+        *)  echo "ERROR: NIMBO_AUDIO='$a' (se admite pipewire, pa o no)"; return 1 ;;
+    esac
+}
