@@ -57,8 +57,9 @@ VM) · **Dueño:** Juan José (núcleo) · **Corrige:** [ADR-018](ADR-018-firmwa
    `90_nimbo-bluetooth.gschema.override`, compilado en el hook 0110 con `--strict`
    (determinista: mismo `gschemas.compiled` en dos compilaciones). `bluetoothd` solo atiende al
    grupo `bluetooth`: Calamares lo añade al usuario. `/etc/bluetooth/main.conf` (conffile de
-   Debian) no se toca. Si el applet de Blueman empuja la RAM por encima de ~470 MiB, se abre
-   desde el menú y no arranca solo en la barra.
+   Debian) no se toca. **RAM (medida el 29-nov):** con el applet de Blueman en la sesión, la ISO
+   llegaba a 499–507 MiB en reposo (techo 500); el applet solo, 51 MB. Por eso **no arranca
+   solo**: Bluetooth se abre desde el menú (copia oculta en `/etc/skel/.config/autostart/`).
 
 Se dejan fuera a propósito `modemmanager` y `ppp` («Recomienda» de NetworkManager).
 

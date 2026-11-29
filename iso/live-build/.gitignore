@@ -101,6 +101,7 @@ config/includes.chroot/**
 !config/includes.chroot/etc/modprobe.d/nimbo-radios.conf
 !config/includes.chroot/etc/systemd/system/NetworkManager.service.d/nimbo-radios.conf
 !config/includes.chroot/usr/share/glib-2.0/schemas/90_nimbo-bluetooth.gschema.override
+!config/includes.chroot/etc/skel/.config/autostart/blueman.desktop
 #
 # EXCEPCIÓN 3 (Paso 3A / vuelta 1C): hooks propios de live-build (los ejecuta desde
 # config/hooks/normal|live/*.binary). Versionamos EXPLÍCITO el normalizador de
