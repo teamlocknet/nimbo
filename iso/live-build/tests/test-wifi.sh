@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# test-wifi.sh — Wi-Fi a demanda (ADR-023): NetworkManager solo para el Wi-Fi, radios apagadas
-# en cada arranque, MAC aleatoria, sin comprobación de conectividad y sin enviar el nombre del
-# equipo; el cable sigue siendo de nimbo-red.
+# test-wifi.sh — Wi-Fi y Bluetooth a demanda (ADR-023): NetworkManager solo para el Wi-Fi, radios
+# apagadas en cada arranque (también el Bluetooth), MAC aleatoria, sin comprobación de
+# conectividad y sin enviar el nombre del equipo; el cable sigue siendo de nimbo-red.
 #
 # Por qué existe (29-nov): la ISO solo tenía red por cable con `sudo nimbo-red on` (ADR-019) y
 # un portátil sin cable se quedaba sin red. Juan José decidió el 28-nov traer el Wi-Fi con
@@ -23,6 +23,7 @@ NM_CONF="$INC/etc/NetworkManager/conf.d/nimbo.conf"
 MODPROBE="$INC/etc/modprobe.d/nimbo-radios.conf"
 NM_DROPIN="$INC/etc/systemd/system/NetworkManager.service.d/nimbo-radios.conf"
 HOOK="$SRC/config/hooks/normal/0110-nimbo-radios.hook.chroot"
+BT_OVERRIDE="$INC/usr/share/glib-2.0/schemas/90_nimbo-bluetooth.gschema.override"
 
 fallos=0
 ok()    { echo "  ok    $*"; }
@@ -96,8 +97,26 @@ done
 grep -q '^ExecStartPre=.*WirelessEnabled=false' "$NM_DROPIN" 2>/dev/null \
     && ok "NetworkManager arranca con el Wi-Fi desactivado" || falla "el drop-in no fija WirelessEnabled=false"
 
+echo "== Bluetooth"
+# BlueZ + Blueman (applet en la barra) y el códec de PipeWire para auriculares.
+for p in bluez blueman libspa-0.2-bluetooth; do
+    grep -qx "$p" "$LISTA" && ok "lista $p" || falla "desktop.list.chroot no incluye $p"
+done
+grep -qx pulseaudio-module-bluetooth "$LISTA" && falla "pulseaudio-module-bluetooth no va con PipeWire" \
+    || ok "sin pulseaudio-module-bluetooth"
+# Blueman, sin configurar, enciende el Bluetooth al iniciar sesión (auto-power-on vale True si
+# no tiene valor) y su regla de polkit le deja desbloquear la radio sin contraseña: se fija a
+# false con un override del esquema, compilado en el hook 0110.
+[ "$(ini "$BT_OVERRIDE" org.blueman.plugins.powermanager auto-power-on)" = "false" ] \
+    && ok "Blueman no enciende el Bluetooth al iniciar sesión" || falla "falta auto-power-on=false para Blueman"
+grep -q 'glib-compile-schemas' "$HOOK" 2>/dev/null && ok "el hook 0110 compila los esquemas" \
+    || falla "el hook 0110 no compila los esquemas (el override no tendría efecto)"
+# bluetoothd solo atiende al grupo bluetooth (dbus-1/system.d/bluetooth.conf).
+grep -Eq '^ +- bluetooth$' "$INC/etc/calamares/modules/users.conf" \
+    && ok "el usuario instalado entra en el grupo bluetooth" || falla "users.conf no añade el grupo bluetooth"
+
 echo "== versionado (el .gitignore de live-build ignora includes.chroot/**)"
-for f in "$NM_CONF" "$MODPROBE" "$NM_DROPIN" "$HOOK"; do
+for f in "$NM_CONF" "$MODPROBE" "$NM_DROPIN" "$HOOK" "$BT_OVERRIDE"; do
     if [ ! -f "$f" ]; then falla "no existe ${f#"$REPO"/}"
     elif versionado "$f"; then ok "versionado ${f#"$SRC"/}"
     else falla "ignorado por git: ${f#"$REPO"/}"; fi
@@ -117,4 +136,4 @@ grep -Eq 'echo.*\$(psk|PSK)|printf.*\$(psk|PSK)' "$PRUEBA" 2>/dev/null \
 [ -f "$PRUEBA" ] && versionado "$PRUEBA" && ok "probar-wifi.sh versionado" || falla "probar-wifi.sh no versionado"
 
 echo
-if [ "$fallos" -eq 0 ]; then echo "OK: Wi-Fi a demanda"; else echo "FALLAN $fallos comprobaciones"; exit 1; fi
+if [ "$fallos" -eq 0 ]; then echo "OK: Wi-Fi y Bluetooth a demanda"; else echo "FALLAN $fallos comprobaciones"; exit 1; fi
