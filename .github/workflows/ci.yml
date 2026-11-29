@@ -154,5 +154,8 @@ jobs:
       - name: Sesión live en español con teclado latinoamericano
         run: ./iso/live-build/tests/test-live-espanol.sh
 
+      - name: Arnés con login en español; el hermetismo exige haber leído los sockets
+        run: ./iso/live-build/tests/test-arnes-login-es.sh
+
       - name: Verificador de hardening 3B.2 con raíz falsa (ADR-014)
         run: bash security/hardening/3b2/pruebas/test-verify-hardening.sh
