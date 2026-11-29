@@ -73,13 +73,17 @@ lb config noauto \
     --apt-recommends false \
     --iso-application "nimbo (codename)" \
     --iso-volume "nimbo-live" \
-    --bootappend-live "boot=live components hostname=nimbo-live username=nimbo user-fullname=nimbo console=tty0 console=ttyS0,115200" \
+    --bootappend-live "boot=live components hostname=nimbo-live username=nimbo user-fullname=nimbo locales=es_CO.UTF-8 keyboard-layouts=latam timezone=America/Bogota console=tty0 console=ttyS0,115200" \
     "${@}"
 
 # Notas:
 # - Escritorio Xfce4 mínimo vía config/package-lists/desktop.list.chroot (Paso 3A).
 #   Hardening del BASE (hermetismo/apt-daily off) en 3B.1 (hook 0100-nimbo-hermetismo);
 #   sysctl fino de kernel/red y política de cuentas/PAM quedan para 3B.2.
+# - LIVE EN ESPAÑOL (29-nov): locales/keyboard-layouts/timezone son de live-config, que genera
+#   el idioma con locale-gen al arrancar. Mismos valores que propone el instalador (ADR-017);
+#   teclado latinoamericano por decisión de Juan José. Solo cambia el arranque de la ISO live: el
+#   GRUB del instalado lo escribe Calamares.
 # - console=ttyS0 mantiene además un getty por serial: nos deja verificar el arranque
 #   y MEDIR la RAM idle en QEMU headless (ver measure-ram-in-qemu.sh) sin hornear nada
 #   de medición en la imagen. La sesión gráfica corre en la VGA; el serial es el canal

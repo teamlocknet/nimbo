@@ -86,6 +86,12 @@ libreoffice-gtk3
 libreoffice-l10n-es
 hunspell-es
 
+# --- Firefox en español (29-nov) ---
+# firefox-esr llega como dependencia de nimbo-nav; sin su paquete de idioma sale en inglés aunque
+# el sistema esté en español. es-MX es el español de América que trae Debian (decisión de Juan
+# José). Es una extensión de Mozilla dentro de /usr/lib/firefox-esr: no descarga nada.
+firefox-esr-l10n-es-mx
+
 # --- Fuente base (X necesita ≥1 fuente; mínima y determinista) ---
 fonts-dejavu-core
 
