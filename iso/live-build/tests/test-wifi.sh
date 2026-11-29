@@ -103,5 +103,18 @@ for f in "$NM_CONF" "$MODPROBE" "$NM_DROPIN" "$HOOK"; do
     else falla "ignorado por git: ${f#"$REPO"/}"; fi
 done
 
+echo "== prueba en la VM (arnés)"
+# probar-wifi.sh viaja por el disco de herramientas, como rnf03-en-vm.sh: no entra en la ISO.
+PRUEBA="$SRC/probar-wifi.sh"
+[ -f "$PRUEBA" ] && bash -n "$PRUEBA" && ok "probar-wifi.sh existe y es sh válido" || falla "falta probar-wifi.sh"
+grep -q 'cp "$HERE/probar-wifi.sh" "$tools/"' "$SRC/install-in-qemu.sh" \
+    && ok "install-in-qemu.sh lo copia al disco de herramientas" || falla "install-in-qemu.sh no copia probar-wifi.sh"
+# La contraseña del punto de acceso de prueba se genera en la VM y no se imprime (CLAUDE.md §5.7).
+grep -q '/dev/urandom' "$PRUEBA" 2>/dev/null && ok "contraseña de prueba generada al azar" \
+    || falla "probar-wifi.sh no genera su contraseña"
+grep -Eq 'echo.*\$(psk|PSK)|printf.*\$(psk|PSK)' "$PRUEBA" 2>/dev/null \
+    && falla "probar-wifi.sh imprime la contraseña" || ok "no imprime la contraseña"
+[ -f "$PRUEBA" ] && versionado "$PRUEBA" && ok "probar-wifi.sh versionado" || falla "probar-wifi.sh no versionado"
+
 echo
 if [ "$fallos" -eq 0 ]; then echo "OK: Wi-Fi a demanda"; else echo "FALLAN $fallos comprobaciones"; exit 1; fi
