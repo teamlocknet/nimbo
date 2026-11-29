@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Bienvenida a nimbo
+Comment=Abre el recorrido de bienvenida en el primer inicio de sesión
+Exec=nimbo-bienvenida --inicio
+Icon=security-high
+Terminal=false
+NoDisplay=true

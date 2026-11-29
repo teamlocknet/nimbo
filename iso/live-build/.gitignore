@@ -90,6 +90,8 @@ config/includes.chroot/**
 # menú que sustituyen por ID a las de Debian (/usr/local/share/applications). Así no se modifica
 # ningún conffile de Debian. La excepción de usr/local/ va después de `local/`, más abajo.
 !config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/*.xml
+# 28-nov: icono de la bienvenida (ADR-022) en el escritorio de cada usuario nuevo.
+!config/includes.chroot/etc/skel/Desktop/nimbo-bienvenida.desktop
 # 28-nov: LibreOffice sin imágenes remotas (capa de configuración de sistema).
 !config/includes.chroot/etc/libreoffice/registry/nimbo-hermetismo.xcd
 # 29-nov: Wi-Fi a demanda (ADR-023): NetworkManager solo para el Wi-Fi y radios apagadas al arrancar.

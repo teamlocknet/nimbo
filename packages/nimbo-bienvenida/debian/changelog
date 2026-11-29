@@ -1,0 +1,5 @@
+nimbo-bienvenida (0.1.0-1) unstable; urgency=medium
+
+  * Paquete inicial: recorrido de bienvenida y manual de usuario (ADR-022).
+
+ -- Juan José Duque <jd1020157@gmail.com>  Sat, 28 Nov 2026 12:00:00 -0500
