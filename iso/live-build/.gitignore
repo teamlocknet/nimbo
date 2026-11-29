@@ -92,6 +92,8 @@ config/includes.chroot/**
 !config/includes.chroot/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/*.xml
 # 28-nov: icono de la bienvenida (ADR-022) en el escritorio de cada usuario nuevo.
 !config/includes.chroot/etc/skel/Desktop/nimbo-bienvenida.desktop
+# 28-nov: LibreOffice sin imágenes remotas (capa de configuración de sistema).
+!config/includes.chroot/etc/libreoffice/registry/nimbo-hermetismo.xcd
 #
 # EXCEPCIÓN 3 (Paso 3A / vuelta 1C): hooks propios de live-build (los ejecuta desde
 # config/hooks/normal|live/*.binary). Versionamos EXPLÍCITO el normalizador de

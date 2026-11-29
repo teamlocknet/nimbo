@@ -74,6 +74,18 @@ xfce4-power-manager
 xfce4-power-manager-plugins
 upower
 
+# --- Ofimática (28-nov) ---
+# Writer, Calc e Impress, con la integración GTK3 (se ven como el resto del escritorio), los
+# menús en español y el corrector ortográfico. Sin el metapaquete `libreoffice`, sin Base y
+# sin Java. Medido en bookworm con recommends=false: 105 paquetes, ~395 MiB instalados.
+# Sin fugas: /etc/libreoffice/registry/nimbo-hermetismo.xcd (includes.chroot).
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-gtk3
+libreoffice-l10n-es
+hunspell-es
+
 # --- Fuente base (X necesita ≥1 fuente; mínima y determinista) ---
 fonts-dejavu-core
 

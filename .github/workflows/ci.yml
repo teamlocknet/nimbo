@@ -148,5 +148,8 @@ jobs:
       - name: Sonido y energía en la ISO; tarjeta de sonido en el arnés
         run: ./iso/live-build/tests/test-sonido-energia.sh
 
+      - name: LibreOffice en español y sin imágenes remotas
+        run: ./iso/live-build/tests/test-ofimatica.sh
+
       - name: Verificador de hardening 3B.2 con raíz falsa (ADR-014)
         run: bash security/hardening/3b2/pruebas/test-verify-hardening.sh

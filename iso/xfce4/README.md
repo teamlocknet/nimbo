@@ -73,3 +73,15 @@ con qué abrir un texto, un PDF o una imagen con doble clic.
 una actualización por USB nunca se queda esperando una pregunta de `dpkg`. La configuración de
 Xfce solo se aplica a usuarios nuevos (el live y el que crea el instalador); quien ya tenga su
 escritorio lo conserva. Test: `iso/live-build/tests/test-escritorio-usable.sh` (CI).
+
+### Ofimática (28-nov)
+
+LibreOffice Writer, Calc e Impress (`desktop.list.chroot`), con la integración GTK3, los menús en
+español y el corrector ortográfico (`hunspell-es`). Sin el metapaquete, sin Base y sin Java.
+
+**Sin fugas:** `includes.chroot/etc/libreoffice/registry/nimbo-hermetismo.xcd` bloquea las
+imágenes enlazadas a internet al abrir un documento (`BlockUntrustedRefererLinks`, *web bugs*) y
+lo deja fijado (`oor:finalized`). Comprobado en bookworm con `python3-uno`: sin la capa vale
+`False` y se puede cambiar; con ella vale `True` y LibreOffice rechaza el cambio. El LibreOffice
+de Debian no trae buscador de actualizaciones ni envío de fallos. Test:
+`iso/live-build/tests/test-ofimatica.sh` (CI).
