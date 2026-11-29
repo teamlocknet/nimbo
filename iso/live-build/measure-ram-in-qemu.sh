@@ -121,7 +121,8 @@ echo ">> Entrando por la consola serie para leer la memoria (usuario $USER_LIVE)
 printf '\r' >&3; sleep 1                       # limpia la línea del getty
 wait_for "login:" 10 || true
 send "$USER_LIVE"
-if wait_for "[Pp]assword:" 10; then send "$PASS_LIVE"; fi
+# El live en español pregunta «Contraseña:» (29-nov, tests/test-arnes-login-es.sh).
+if wait_for "(password|contraseña):" 10; then send "$PASS_LIVE"; fi
 # Confirmar la SESIÓN con una sonda 'id' acotada (uid=): si el usuario no existiera o la
 # contraseña fallara, saldría "Login incorrect" y no habría uid= → lo reportamos claro.
 sleep 3
