@@ -275,8 +275,6 @@ cmd_arrancar() {
     cp "$HERE/probar-wifi.sh" "$tools/"
     # Bluetooth sin hardware: btvirt de bluez-test-tools (fuera de git; ver probar-wifi.sh).
     [ -f "$HERE/btvirt-prueba" ] && cp "$HERE/btvirt-prueba" "$tools/btvirt"
-    # Bluetooth sin hardware: btvirt de bluez-test-tools (fuera de git; ver probar-wifi.sh).
-    [ -f "$HERE/btvirt-prueba" ] && cp "$HERE/btvirt-prueba" "$tools/btvirt"
     if [ -n "${NIMBO_LOTES:-}" ]; then
         [ -d "$NIMBO_LOTES" ] || { echo "ERROR: NIMBO_LOTES=$NIMBO_LOTES no es un directorio"; exit 1; }
         cp -r "$NIMBO_LOTES" "$tools/lotes"
