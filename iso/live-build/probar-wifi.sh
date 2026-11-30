@@ -96,27 +96,48 @@ nmcli radio wifi on
 espera 10 sh -c '[ "$(nmcli radio wifi)" = enabled ]' && ok "nmcli radio wifi on" || ko "no se encendió"
 desbloq() { [ "$(radios_wlan_bloqueadas)" = 0 ]; }
 espera 10 desbloq && ok "NetworkManager desbloqueó las radios" || ko "las radios siguen bloqueadas"
+# Tras encender, NetworkManager deja cada radio unos segundos en «unavailable» mientras
+# wpa_supplicant la prepara: pedir el punto de acceso antes falla (VM radios2, 30-nov).
+lista() { [ "$(nmcli -t -f DEVICE,STATE device 2>/dev/null | awk -F: -v d="$1" '$1==d{print $2}')" = disconnected ]; }
+espera 30 lista "$AP" && espera 30 lista "$CL" && ok "las dos radios listas en NetworkManager" \
+    || ko "radios sin preparar: $(nmcli -t -f DEVICE,STATE device 2>&1 | tr '\n' ' ')"
+# Las últimas líneas de NetworkManager, para que un fallo diga su causa (no escribe la contraseña).
+registro_nm() { journalctl -b -u NetworkManager --no-pager -o short-monotonic 2>/dev/null | grep -vi psk \
+    | tail -n 40 | while IFS= read -r l; do p "         | $l"; done; }
 psk="$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
 MAC_REAL="$(cat "/sys/class/net/$CL/address")"
-nmcli connection add type wifi ifname "$AP" con-name "$AP_CON" autoconnect no ssid "$SSID" \
+ap_ok=0; err=""
+if nmcli connection add type wifi ifname "$AP" con-name "$AP_CON" autoconnect no ssid "$SSID" \
     802-11-wireless.mode ap 802-11-wireless.band bg ipv4.method manual ipv4.addresses 10.42.0.1/24 \
-    ipv6.method disabled wifi-sec.key-mgmt wpa-psk wifi-sec.psk "$psk" >/dev/null \
-    && nmcli connection up "$AP_CON" >/dev/null 2>&1 && ok "punto de acceso de prueba en $AP" || ko "no se levantó el punto de acceso"
-nmcli connection add type wifi ifname "$CL" con-name "$CL_CON" autoconnect no ssid "$SSID" \
-    ipv4.method manual ipv4.addresses 10.42.0.2/24 ipv6.method disabled \
-    wifi-sec.key-mgmt wpa-psk wifi-sec.psk "$psk" >/dev/null || ko "no se creó la conexión cliente"
-unset psk
-conecta() { espera 30 sh -c "nmcli connection up '$CL_CON' >/dev/null 2>&1"; }
-if conecta; then
-    ok "$CL se conecta a $SSID (WPA2)"
-    MAC1="$(cat "/sys/class/net/$CL/address")"
-    [ "$MAC1" != "$MAC_REAL" ] && ok "MAC aleatoria: $MAC1 (la de la tarjeta es $MAC_REAL)" || ko "usa la MAC de la tarjeta ($MAC_REAL)"
-    nmcli connection down "$CL_CON" >/dev/null 2>&1
+    ipv6.method disabled wifi-sec.key-mgmt wpa-psk wifi-sec.psk "$psk" >/dev/null; then
+    for _i in 1 2 3; do
+        err="$(nmcli -w 30 connection up "$AP_CON" 2>&1 >/dev/null)" && { ap_ok=1; break; }
+        sleep 3
+    done
+else err="no se creó la conexión"; fi
+if [ "$ap_ok" = 1 ]; then
+    ok "punto de acceso de prueba en $AP"
+    nmcli connection add type wifi ifname "$CL" con-name "$CL_CON" autoconnect no ssid "$SSID" \
+        ipv4.method manual ipv4.addresses 10.42.0.2/24 ipv6.method disabled \
+        wifi-sec.key-mgmt wpa-psk wifi-sec.psk "$psk" >/dev/null || ko "no se creó la conexión cliente"
+    # Dos intentos como mucho: el primero puede no ver aún el punto de acceso en la búsqueda.
+    conecta() { nmcli -w 45 connection up "$CL_CON" >/dev/null 2>&1 || { sleep 3; nmcli -w 45 connection up "$CL_CON" >/dev/null 2>&1; }; }
     if conecta; then
-        MAC2="$(cat "/sys/class/net/$CL/address")"
-        [ "$MAC2" != "$MAC1" ] && ok "otra MAC en la conexión siguiente: $MAC2" || ko "repite la MAC $MAC1"
-    else ko "no se reconecta"; fi
-else ko "$CL no se conecta a $SSID"; fi
+        ok "$CL se conecta a $SSID (WPA2)"
+        MAC1="$(cat "/sys/class/net/$CL/address")"
+        [ "$MAC1" != "$MAC_REAL" ] && ok "MAC aleatoria: $MAC1 (la de la tarjeta es $MAC_REAL)" || ko "usa la MAC de la tarjeta ($MAC_REAL)"
+        nmcli connection down "$CL_CON" >/dev/null 2>&1
+        if conecta; then
+            MAC2="$(cat "/sys/class/net/$CL/address")"
+            [ "$MAC2" != "$MAC1" ] && ok "otra MAC en la conexión siguiente: $MAC2" || ko "repite la MAC $MAC1"
+        else ko "no se reconecta"; registro_nm; fi
+    else ko "$CL no se conecta a $SSID"; registro_nm; fi
+else
+    ko "no se levantó el punto de acceso: $(printf '%s' "$err" | tr '\n' ' ')"
+    registro_nm
+    p "  INFO   sin punto de acceso: se salta la conexión del cliente y la MAC"
+fi
+unset psk
 [ "$(nmcli -t -f CONNECTIVITY general 2>&1)" != full ] && ok "sigue sin comprobar la conectividad" || ko "comprobó la conectividad"
 
 sec "4. Apagar"
