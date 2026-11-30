@@ -140,6 +140,18 @@ grep -q '/dev/urandom' "$PRUEBA" 2>/dev/null && ok "contraseña de prueba genera
 grep -Eq 'echo.*\$(psk|PSK)|printf.*\$(psk|PSK)' "$PRUEBA" 2>/dev/null \
     && falla "probar-wifi.sh imprime la contraseña" || ok "no imprime la contraseña"
 [ -f "$PRUEBA" ] && versionado "$PRUEBA" && ok "probar-wifi.sh versionado" || falla "probar-wifi.sh no versionado"
+# 30-nov, VM radios2: el punto de acceso no se levantó (nmcli lo pidió con wlan0 aún sin
+# preparar) y el cliente reintentó 30 veces con esperas de hasta 90 s: más de una hora en bucle.
+grep -q 'espera 30 sh -c "nmcli connection up' "$PRUEBA" \
+    && falla "probar-wifi.sh reintenta la conexión del cliente en bucle" || ok "sin bucle de reintentos del cliente"
+grep 'nmcli .*connection up' "$PRUEBA" | grep -qv 'nmcli -w [0-9]' \
+    && falla "hay un 'nmcli connection up' sin tiempo máximo (-w)" || ok "cada 'nmcli connection up' tiene tiempo máximo"
+grep -q '^lista() {' "$PRUEBA" && grep -q 'espera 30 lista "$AP"' "$PRUEBA" \
+    && ok "espera a que la radio del punto de acceso esté lista" || falla "no espera a que la radio del punto de acceso esté lista"
+grep -q 'if \[ "$ap_ok" = 1 \]; then' "$PRUEBA" \
+    && ok "sin punto de acceso, se salta el cliente" || falla "sin punto de acceso, intenta igual el cliente"
+grep -q 'journalctl -b -u NetworkManager' "$PRUEBA" \
+    && ok "si falla, vuelca el registro de NetworkManager" || falla "si falla, no vuelca el registro de NetworkManager"
 
 echo
 if [ "$fallos" -eq 0 ]; then echo "OK: Wi-Fi y Bluetooth a demanda"; else echo "FALLAN $fallos comprobaciones"; exit 1; fi
