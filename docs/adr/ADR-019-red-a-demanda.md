@@ -1,7 +1,9 @@
 # ADR-019 — Red por cable solo a demanda (`nimbo-red`)
 
 **Estado:** Aceptado (10-nov, Juan José) · **Dueño:** Juan José (núcleo) · **Origen:**
-respuesta 3 a las preguntas del ADR-012 (PR #45)
+respuesta 3 a las preguntas del ADR-012 (PR #45) · **Corregido por
+[ADR-023](ADR-023-wifi-bluetooth-a-demanda.md) (29-nov):** el cable sigue siendo de `nimbo-red`;
+el Wi-Fi lo lleva NetworkManager, con las radios apagadas al arrancar.
 
 ## Contexto
 

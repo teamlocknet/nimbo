@@ -151,6 +151,9 @@ jobs:
       - name: LibreOffice en español y sin imágenes remotas
         run: ./iso/live-build/tests/test-ofimatica.sh
 
+      - name: Wi-Fi a demanda con radios apagadas al arrancar (ADR-023)
+        run: ./iso/live-build/tests/test-wifi.sh
+
       - name: Sesión live en español con teclado latinoamericano
         run: ./iso/live-build/tests/test-live-espanol.sh
 

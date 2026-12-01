@@ -127,7 +127,7 @@ esc=$(ss -Htuln 2>/dev/null | awk '{print $1, $5}' | grep -v -E ' (127\.|\[::1\]
 sec "5. Sin instalador, sin live, sin backports"
 bpo=$(dpkg-query -W -f='${Package} ${Version}\n' | grep '~bpo' || true)
 [ -z "$bpo" ] && ok "ningún paquete ~bpo instalado" || ko "paquetes de backports: $bpo"
-for pk in calamares polkitd rsync squashfs-tools live-boot live-boot-initramfs-tools live-config live-config-systemd user-setup; do
+for pk in calamares rsync squashfs-tools live-boot live-boot-initramfs-tools live-config live-config-systemd user-setup; do
     dpkg-query -W -f='${db:Status-Status}' "$pk" 2>/dev/null | grep -q '^installed$' && ko "sigue instalado: $pk" || ok "no instalado: $pk"
 done
 for f in /etc/calamares /etc/calamares-sincifrar /usr/lib/nimbo/calamares /usr/bin/nimbo-instalar /usr/share/applications/nimbo-instalar.desktop /usr/share/applications/nimbo-instalar-sincifrar.desktop /lib/live/config /usr/lib/x86_64-linux-gnu/calamares /usr/share/calamares; do

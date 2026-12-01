@@ -271,6 +271,10 @@ cmd_arrancar() {
     # RNF-03 (16-nov): la prueba sin red y, con NIMBO_LOTES=<dir>, los lotes de
     # nimbo-update-offline que genera preparar-lotes-rnf03.py (solo lectura, como el resto).
     cp "$HERE/rnf03-en-vm.sh" "$tools/"
+    # ADR-023 (29-nov): Wi-Fi a demanda con radios de mentira (mac80211_hwsim).
+    cp "$HERE/probar-wifi.sh" "$tools/"
+    # Bluetooth sin hardware: btvirt de bluez-test-tools (fuera de git; ver probar-wifi.sh).
+    [ -f "$HERE/btvirt-prueba" ] && cp "$HERE/btvirt-prueba" "$tools/btvirt"
     if [ -n "${NIMBO_LOTES:-}" ]; then
         [ -d "$NIMBO_LOTES" ] || { echo "ERROR: NIMBO_LOTES=$NIMBO_LOTES no es un directorio"; exit 1; }
         cp -r "$NIMBO_LOTES" "$tools/lotes"
@@ -292,6 +296,7 @@ cmd_arrancar() {
     echo "   greeter de lightdm SIN entrar solo (D14). Luego, en una terminal del guest:"
     echo "       sudo mount -o ro /dev/vdb1 /mnt && sudo sh /mnt/verificar-instalado.sh$VERIF_ARG"
     echo "   (para la RAM idle, espera ~90 s tras iniciar sesión antes de lanzarlo)."
+    echo "   Wi-Fi (ADR-023):  sudo mount -o ro /dev/vdb1 /mnt && sudo sh /mnt/probar-wifi.sh"
     echo "   Al terminar, apaga la VM y ejecuta:  $YO informe"
     echo
     if [ "$TPM" = 1 ]; then

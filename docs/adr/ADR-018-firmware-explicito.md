@@ -1,6 +1,8 @@
 # ADR-018 — Firmware explícito: sin firmware deducido de Contents
 
-**Estado:** Aceptado (10-nov, Juan José) · **Paso:** 3B.2 (núcleo de la ISO)
+**Estado:** Aceptado (10-nov, Juan José) · **Paso:** 3B.2 (núcleo de la ISO) · **Corregido por
+[ADR-023](ADR-023-wifi-bluetooth-a-demanda.md) (29-nov):** sigue sin firmware deducido, pero entra
+firmware de Wi-Fi/Bluetooth de `non-free-firmware`, listado a mano.
 
 ## Contexto
 

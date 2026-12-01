@@ -1,0 +1,8 @@
+[Desktop Entry]
+# nimbo (ADR-023): el applet de Blueman no arranca solo al iniciar sesión (51 MB en reposo; con él
+# la ISO llegaba al techo de 500 MB). Bluetooth se abre desde el menú y la radio sigue apagada
+# hasta que alguien la enciende. Oculta la entrada de /etc/xdg/autostart sin modificarla.
+Type=Application
+Name=Blueman Applet
+Exec=blueman-applet
+Hidden=true

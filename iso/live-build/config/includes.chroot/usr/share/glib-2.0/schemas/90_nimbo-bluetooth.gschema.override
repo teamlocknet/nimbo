@@ -1,0 +1,6 @@
+# nimbo — Bluetooth apagado al iniciar sesión (ADR-023). Sin valor, Blueman trata auto-power-on
+# como True: al iniciar sesión enciende el adaptador y, con la regla de polkit de Blueman,
+# desbloquea la radio sin preguntar. Se enciende desde el icono de la barra. Lo compila el hook
+# 0110-nimbo-radios.
+[org.blueman.plugins.powermanager]
+auto-power-on=false

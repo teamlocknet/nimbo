@@ -86,6 +86,38 @@ libreoffice-gtk3
 libreoffice-l10n-es
 hunspell-es
 
+# --- Wi-Fi a demanda (29-nov, ADR-023) ---
+# NetworkManager solo gestiona el Wi-Fi (el cable sigue con nimbo-red, ADR-019) y nm-applet lo
+# muestra en la barra. Radios apagadas en cada arranque, MAC aleatoria, sin comprobación de
+# conectividad: /etc/NetworkManager/conf.d/nimbo.conf y el hook 0110-nimbo-radios.
+# wpasupplicant y wireless-regdb son «Recomienda» de network-manager; modemmanager y ppp
+# (también «Recomienda») se dejan fuera a propósito. polkitd se queda en el instalado: lo
+# piden network-manager y nm-applet (y pkexec, para el brillo de xfce4-power-manager).
+# rfkill: ver y cambiar el estado de las radios desde la terminal.
+network-manager
+network-manager-gnome
+wpasupplicant
+wireless-regdb
+polkitd
+pkexec
+rfkill
+# Firmware NO LIBRE (área non-free-firmware), excepción documentada en ADR-023: sin él la
+# mayoría de tarjetas Wi-Fi de portátil no funcionan. Medido en bookworm (instalado): Intel
+# 80 MiB, Qualcomm/Atheros 60, Broadcom 18, Realtek 7 (incluye la tarjeta de cable rtl_nic).
+# firmware-misc-nonfree (MediaTek, 50 MiB) queda fuera hasta que un equipo real lo pida.
+firmware-iwlwifi
+firmware-atheros
+firmware-brcm80211
+firmware-realtek
+# Bluetooth (ADR-023): BlueZ y Blueman (applet en la barra). La radio arranca bloqueada por el
+# núcleo (la misma capa que el Wi-Fi) y Blueman no la enciende al iniciar sesión
+# (90_nimbo-bluetooth.gschema.override). libspa-0.2-bluetooth: auriculares con PipeWire (en vez
+# de pulseaudio-module-bluetooth, el «Recomienda» de Blueman). bluez-obexd llega como
+# dependencia de Blueman (envío de archivos), solo arranca si alguien lo usa.
+bluez
+blueman
+libspa-0.2-bluetooth
+
 # --- Firefox en español (29-nov) ---
 # firefox-esr llega como dependencia de nimbo-nav; sin su paquete de idioma sale en inglés aunque
 # el sistema esté en español. es-MX es el español de América que trae Debian (decisión de Juan

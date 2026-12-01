@@ -1,0 +1,24 @@
+#!/bin/sh
+# 0110-nimbo-radios.hook.chroot — radios apagadas en cada arranque (ADR-023).
+#
+# Corre en build-time DENTRO del chroot. Determinista: solo crea symlinks.
+#
+# El núcleo crea cada radio bloqueada (/etc/modprobe.d/nimbo-radios.conf), pero
+# systemd-rfkill guarda el estado de cada radio al apagar y lo restaura al arrancar: un Wi-Fi
+# encendido ayer volvería encendido hoy. Se enmascara (servicio y socket) con symlinks
+# EXPLÍCITOS, como 0100-nimbo-hermetismo. Persiste al sistema instalado (va en el squashfs).
+set -e
+
+echo "P: [hook] radios — enmascarando systemd-rfkill (ADR-023)"
+for unit in systemd-rfkill.service systemd-rfkill.socket; do
+    ln -sf /dev/null "/etc/systemd/system/${unit}"
+    echo "P: [hook]   masked ${unit} -> /dev/null"
+done
+
+# Blueman: override de su esquema (auto-power-on=false, /usr/share/glib-2.0/schemas/
+# 90_nimbo-bluetooth.gschema.override). includes.chroot se copia después de instalar los
+# paquetes, así que el disparador de glib ya pasó: se recompila aquí. Determinista (mismo
+# gschemas.compiled en dos compilaciones, medido el 29-nov). --strict: un override inválido
+# rompe el build en vez de ignorarse en silencio.
+echo "P: [hook] radios — compilando esquemas de GSettings (Blueman sin auto-power-on)"
+/usr/lib/x86_64-linux-gnu/glib-2.0/glib-compile-schemas --strict /usr/share/glib-2.0/schemas
