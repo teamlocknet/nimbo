@@ -2,8 +2,9 @@
 # sistema instalado. FUENTE ÚNICA: la leen nimbo-final.sh (los purga en el destino) y el
 # hook 0200-nimbo-pool-local (para calcular el pool relativo al sistema ya limpio).
 # Una línea por paquete; '#' = comentario.
+# polkitd ya NO está (29-nov, ADR-023): lo piden network-manager y nm-applet, y autoremove
+# de polkitd se llevaría también el Wi-Fi del sistema instalado.
 calamares
-polkitd
 rsync
 squashfs-tools
 live-boot

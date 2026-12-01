@@ -9,7 +9,8 @@
 calamares
 
 # --- kpmcore autoriza su helper por polkit en el bus de sistema (externalcommandhelper.cpp:
-#     isCallerAuthorized → PolkitQt1). Sin polkitd el particionado falla aunque sea root. ---
+#     isCallerAuthorized → PolkitQt1). Sin polkitd el particionado falla aunque sea root.
+#     Desde ADR-023 también está en desktop.list.chroot y se queda en el instalado. ---
 polkitd
 
 # --- unpackfs: monta el squashfs y copia con rsync; unsquashfs cuenta ficheros ---
