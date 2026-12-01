@@ -116,7 +116,8 @@ echo ">> Entrando por serie para leer sockets en escucha (usuario $USER_LIVE)...
 printf '\r' >&3; sleep 1
 wait_for "login:" 10 || true
 send "$USER_LIVE"
-if wait_for "[Pp]assword:" 10; then send "$PASS_LIVE"; fi
+# El live en español pregunta «Contraseña:» (29-nov, tests/test-arnes-login-es.sh).
+if wait_for "(password|contraseña):" 10; then send "$PASS_LIVE"; fi
 sleep 3
 send "echo ${MARK}_ID; id"
 wait_for "uid=[0-9]" 12 || echo ">> AVISO: no se confirmó shell; la lectura de sockets puede fallar." >&2
@@ -134,6 +135,13 @@ mon "quit"; sleep 2; kill "$QPID" 2>/dev/null || true
 
 # --- Análisis host-side del pcap --------------------------------------------------------
 sock_block="$(awk "/${MARK}_SOCK_BEGIN/{f=1;next} /${MARK}_SOCK_END/{f=0} f" "$SERIAL_LOG" 2>/dev/null || true)"
+# ¿Corrió de verdad la orden de sockets? La línea tecleada vuelve como eco por la serie con el
+# marcador de inicio, así que sin sesión el bloque «existe» y no lista nada (29-nov: dio OK con
+# el login en español fallido). La prueba es la cabecera de /proc/net SOLA en su línea: en el
+# eco va entre comillas, en la misma línea que el marcador.
+sockets_leidos() {
+    printf '%s\n' "$1" | tr -d '\r' | grep -qx -- '--- /proc/net LISTEN (st=0A) ---'
+}
 
 pk_total=0; pk_dns=0; pk_ntp=0; pk_web=0; pk_syn=0; pk_nonlocal_list=""
 if [ -s "$PCAP" ]; then
@@ -198,7 +206,9 @@ n_listeners=$(printf '%s' "$listeners" | grep -c . || true)
     echo "## VEREDICTO"
     echo "  Paquetes sospechosos (DNS+NTP+web+SYN) : ${suspect}"
     echo "  Listeners de red no-loopback           : ${n_listeners}"
-    if [ "$suspect" -eq 0 ] && [ "${n_listeners:-0}" -eq 0 ]; then
+    sockets_leidos "$sock_block" && echo "  Sockets del guest leídos               : sí" \
+        || echo "  Sockets del guest leídos               : NO (no hubo sesión por serie)"
+    if [ "$suspect" -eq 0 ] && [ "${n_listeners:-0}" -eq 0 ] && sockets_leidos "$sock_block"; then
         echo "  HERMETISMO : OK ✅  (sin salientes no solicitadas ni listeners de red en idle)"
     else
         echo "  HERMETISMO : REVISAR ❌  (ver detalle arriba y $(basename "$PCAP"))"
