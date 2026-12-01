@@ -43,6 +43,8 @@ limpiar() {
     rm -f /tmp/nimbo-btvirt
 }
 trap limpiar EXIT
+# dash no ejecuta el trap EXIT si lo mata una señal: Ctrl+C sale «normal» y así limpia.
+trap 'exit 130' INT TERM
 
 # Radios Wi-Fi bloqueadas por software: 1 si todas lo están, 0 si alguna no, vacío si no hay.
 radios_wlan_bloqueadas() {
@@ -164,13 +166,19 @@ radio_bt() { for r in /sys/class/rfkill/rfkill*; do
 powered() { bluetoothctl show 2>/dev/null | awk '/Powered:/{print $2}'; }
 if [ ! -f "$DIR/btvirt" ]; then p "  INFO   sin btvirt en el disco de herramientas: se salta"
 else
-    [ "$(systemctl is-active bluetooth 2>&1)" = active ] && ok "bluetoothd activo, en reposo" || ko "bluetooth.service: $(systemctl is-active bluetooth 2>&1)"
+    # bluetooth.service solo arranca si hay adaptador (ConditionPathIsDirectory=/sys/class/bluetooth).
+    if [ ! -d /sys/class/bluetooth ]; then
+        [ "$(systemctl is-active bluetooth 2>&1)" != active ] && ok "sin adaptador, bluetoothd no arranca" \
+            || ko "bluetoothd activo sin adaptador"
+    fi
     cp "$DIR/btvirt" /tmp/nimbo-btvirt && chmod 755 /tmp/nimbo-btvirt
     modprobe hci_vhci
     /tmp/nimbo-btvirt -l1 >/dev/null 2>&1 & BTVIRT_PID=$!
     hay_bt() { [ -n "$(radio_bt)" ]; }
     if espera 15 hay_bt; then
         ok "aparece un adaptador Bluetooth"
+        espera 10 sh -c '[ "$(systemctl is-active bluetooth)" = active ]' && ok "bluetoothd activo al aparecer el adaptador" \
+            || ko "bluetooth.service: $(systemctl is-active bluetooth 2>&1)"
         [ "$(radio_bt)" = 1 ] && ok "nace con la radio bloqueada" || ko "nace con la radio sin bloquear"
         p "         (12 s para que Blueman, si está en la sesión, intente encenderlo)"
         sleep 12

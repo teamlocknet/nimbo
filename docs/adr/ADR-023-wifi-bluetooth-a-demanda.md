@@ -50,8 +50,9 @@ VM) · **Dueño:** Juan José (núcleo) · **Corrige:** [ADR-018](ADR-018-firmwa
 6. **`polkitd` y `pkexec` en el sistema instalado** (antes `nimbo-final.sh` purgaba `polkitd`):
    NetworkManager y nm-applet lo exigen; `pkexec` lo usa `xfce4-power-manager` para el brillo.
 7. **Bluetooth** (mismo PR, decisión de Juan José del 29-nov): BlueZ + Blueman y
-   `libspa-0.2-bluetooth` (auriculares con PipeWire). `bluetoothd` queda en reposo con la radio
-   bloqueada por la misma capa del núcleo. **Hallazgo:** sin configurar, Blueman trata
+   `libspa-0.2-bluetooth` (auriculares con PipeWire). `bluetoothd` solo arranca si el equipo tiene
+   adaptador (condición de su unidad en Debian; en la VM sin Bluetooth no hay demonio) y la radio
+   nace bloqueada por la misma capa del núcleo. **Hallazgo:** sin configurar, Blueman trata
    `auto-power-on` como `True` y, con su regla de polkit (grupos `sudo` y `netdev` sin
    contraseña), desbloquea la radio al iniciar sesión. Se fija a `false` con
    `90_nimbo-bluetooth.gschema.override`, compilado en el hook 0110 con `--strict`
