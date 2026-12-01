@@ -152,6 +152,18 @@ grep -q 'if \[ "$ap_ok" = 1 \]; then' "$PRUEBA" \
     && ok "sin punto de acceso, se salta el cliente" || falla "sin punto de acceso, intenta igual el cliente"
 grep -q 'journalctl -b -u NetworkManager' "$PRUEBA" \
     && ok "si falla, vuelca el registro de NetworkManager" || falla "si falla, no vuelca el registro de NetworkManager"
+# 30-nov: tras un Ctrl+C quedaron sus conexiones de prueba (dash no ejecuta el trap EXIT al
+# morir por una señal) y la siguiente pasada falló en «ninguna conexión guardada».
+grep -q "^trap 'exit 130' INT TERM" "$PRUEBA" \
+    && ok "limpia también tras Ctrl+C" || falla "tras Ctrl+C deja sus conexiones de prueba"
+# bluetooth.service solo arranca con un adaptador (ConditionPathIsDirectory=/sys/class/bluetooth):
+# se comprueba que no arranca sin él y que está activo una vez aparece.
+grep -q 'sin adaptador, bluetoothd no arranca' "$PRUEBA" \
+    && ok "comprueba que sin adaptador no hay bluetoothd" || falla "no comprueba bluetoothd sin adaptador"
+l_adapt="$(grep -n 'ok "aparece un adaptador Bluetooth"' "$PRUEBA" | cut -d: -f1)"
+l_activo="$(grep -n 'ok "bluetoothd activo' "$PRUEBA" | cut -d: -f1)"
+[ -n "$l_adapt" ] && [ -n "$l_activo" ] && [ "$l_activo" -gt "$l_adapt" ] \
+    && ok "bluetoothd se exige activo después de aparecer el adaptador" || falla "exige bluetoothd activo antes de que haya adaptador"
 
 echo
 if [ "$fallos" -eq 0 ]; then echo "OK: Wi-Fi y Bluetooth a demanda"; else echo "FALLAN $fallos comprobaciones"; exit 1; fi
