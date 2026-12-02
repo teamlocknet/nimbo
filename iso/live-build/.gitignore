@@ -85,6 +85,8 @@ config/includes.chroot/**
 !config/includes.chroot/usr/share/applications/nimbo-instalar-sincifrar.desktop
 # ADR-020: lista única de módulos propios (build, hook 0185 y verificadores).
 !config/includes.chroot/usr/share/nimbo/modulos.list
+# Fondo de escritorio de nimbo (hook 0120).
+!config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fondo.svg
 # H-002 / ADR-009: mensajes honestos al desbloquear el disco en el initramfs (initramfs-tools).
 !config/includes.chroot/etc/initramfs-tools/hooks/nimbo-cryptsetup-honesto
 !config/includes.chroot/etc/initramfs-tools/scripts/local-top/nimbo-aviso-ram
@@ -115,6 +117,8 @@ config/hooks/**
 !config/hooks/normal/0100-nimbo-hermetismo.hook.chroot
 # ADR-023: radios apagadas en cada arranque (enmascara systemd-rfkill).
 !config/hooks/normal/0110-nimbo-radios.hook.chroot
+# Fondo de escritorio de nimbo (desvía el de Xfce).
+!config/hooks/normal/0120-nimbo-fondo.hook.chroot
 # Paso 3C.1: pool APT local determinista + auditoría de la excepción de backports.
 # Segunda configuración de Calamares (sin cifrado) DERIVADA de la principal en build-time.
 # ADR-020: hardening 3B.2 (PAM) y comprobación de los módulos propios.

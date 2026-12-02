@@ -21,6 +21,19 @@ para que su procedencia sea comprobable antes de una release firmada.
   fuente, metadatos ni registro de procedencia, y llevaban texto con una tipografía sin
   identificar. Se sustituyeron el 2026-10-23 por estos, con fuente versionada.
 
+## Fondo de escritorio
+
+| Recurso en la ISO | Fuente en el repo | Autoría | Fecha | Licencia |
+|---|---|---|---|---|
+| `usr/share/backgrounds/nimbo/nimbo-fondo.svg` (1920×1080) | [`iso/live-build/config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fondo.svg`](iso/live-build/config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fondo.svg) | Equipo LockNet: SVG escrito en el repo por Claude Code bajo la dirección de Juan José Duque | 2026-12-01 | GPL-3.0-or-later |
+
+- Una **araña** colgando de su hilo sobre una telaraña tenue: el logo que quería el equipo. Diseño
+  original, solo geometría; no copia ninguna imagen.
+- Dos líneas de texto en **DejaVu Sans** (`fonts-dejavu-core`, ya en la ISO). Viaja como SVG, sin
+  PNG generado: lo dibuja xfdesktop, sin nada que cargar de la red.
+- El hook `0120-nimbo-fondo` lo pone en lugar del fondo de Xfce con `dpkg-divert` (vale para
+  cualquier monitor). Test: `iso/live-build/tests/test-fondo.sh`.
+
 ## Reconocimiento a Emmanuel Cardozo
 
 nimbo también es obra de **Emmanuel Cardozo** (`Cardozo-Mosquera`), integrante de LockNet, que
