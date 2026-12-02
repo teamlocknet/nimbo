@@ -11,8 +11,9 @@
 #   - con un espacio en una carpeta y otro en un fichero, auto/build termina con 0 y el
 #     sortfile los escribe como «\ », con el separador « 0» intacto;
 #   - un árbol sin espacios da EXACTAMENTE el sortfile de antes (mismo SHA de ISO);
-#   - una barra invertida, un tabulador o un salto de línea en cualquier parte de la ruta
-#     abortan el build (no se pueden escapar sin ambigüedad).
+#   - la barra invertida se escribe «\\» (systemd trae system-systemd\x2dcryptsetup.slice: sin
+#     escapar, mksquashfs se comía la barra y la entrada se ignoraba con «Cannot stat»);
+#   - un tabulador o un salto de línea en cualquier parte de la ruta abortan el build.
 #
 # Cómo prueba: como test-auto-build-mtimes.sh, una copia de auto/build con un `lb` falso
 # que crea el rootfs en la etapa chroot. Sin contenedor, red ni root.
@@ -61,7 +62,8 @@ cmp -s "$TMP/antes.sort" "$TMP/normal/sort" && ok "idéntico al sortfile de ante
     || falla "el sortfile de un árbol sin espacios cambió"
 
 echo "== espacios en una carpeta y en un fichero"
-printf '%s\n' usr/bin/algo "usr/share/wireshark/profiles/No Reassembly/preferences" "usr/share/doc/con espacio.txt" > "$TMP/lista-espacios"
+printf '%s\n' usr/bin/algo "usr/share/wireshark/profiles/No Reassembly/preferences" "usr/share/doc/con espacio.txt" \
+    'usr/lib/systemd/system/system-systemd\x2dcryptsetup.slice' > "$TMP/lista-espacios"
 corre espacios "$TMP/lista-espacios"
 [ "$(cat "$TMP/espacios/rc")" = 0 ] && ok "auto/build termina con 0" || falla "auto/build falló: $(tail -3 "$TMP/espacios/salida")"
 grep -qxF 'chroot/usr/share/wireshark/profiles/No\ Reassembly/preferences 0' "$TMP/espacios/sort" \
@@ -71,11 +73,13 @@ grep -qxF 'chroot/usr/share/doc/con\ espacio.txt 0' "$TMP/espacios/sort" \
 n="$(find "$TMP/espacios/chroot" -type f | wc -l)"
 [ "$(wc -l < "$TMP/espacios/sort")" -eq "$n" ] && ok "una línea por fichero ($n)" \
     || falla "líneas: $(wc -l < "$TMP/espacios/sort"), ficheros: $n"
+grep -qxF 'chroot/usr/lib/systemd/system/system-systemd\\x2dcryptsetup.slice 0' "$TMP/espacios/sort" \
+    && ok "barra invertida escapada (\\\\)" || falla "falta «system-systemd\\\\x2dcryptsetup.slice 0»"
 grep -v '[^\\] 0$' "$TMP/espacios/sort" | grep -q . && falla "hay líneas sin separador « 0» final" \
     || ok "separador « 0» intacto en todas"
 
 echo "== nombres que no se pueden escapar: el build se para"
-for raro in 'barra\invertida' "$(printf 'con\ttab')" "$(printf 'con\nsalto')"; do
+for raro in "$(printf 'con\ttab')" "$(printf 'con\nsalto')"; do
     corre raro "$TMP/lista-normal" "$raro"
     [ "$(cat "$TMP/raro/rc")" != 0 ] && ok "aborta con $(printf '%q' "$raro")" \
         || falla "no abortó con $(printf '%q' "$raro")"
