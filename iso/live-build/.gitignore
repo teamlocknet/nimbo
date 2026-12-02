@@ -86,7 +86,7 @@ config/includes.chroot/**
 # ADR-020: lista única de módulos propios (build, hook 0185 y verificadores).
 !config/includes.chroot/usr/share/nimbo/modulos.list
 # Fondo de escritorio de nimbo (hook 0120).
-!config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fondo.svg
+!config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fuji.jpg
 # H-002 / ADR-009: mensajes honestos al desbloquear el disco en el initramfs (initramfs-tools).
 !config/includes.chroot/etc/initramfs-tools/hooks/nimbo-cryptsetup-honesto
 !config/includes.chroot/etc/initramfs-tools/scripts/local-top/nimbo-aviso-ram

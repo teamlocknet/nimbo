@@ -25,13 +25,13 @@ para que su procedencia sea comprobable antes de una release firmada.
 
 | Recurso en la ISO | Fuente en el repo | Autoría | Fecha | Licencia |
 |---|---|---|---|---|
-| `usr/share/backgrounds/nimbo/nimbo-fondo.svg` (1920×1080) | [`iso/live-build/config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fondo.svg`](iso/live-build/config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fondo.svg) | Equipo LockNet: SVG escrito en el repo por Claude Code bajo la dirección de Juan José Duque | 2026-12-01 | GPL-3.0-or-later |
+| `usr/share/backgrounds/nimbo/nimbo-fuji.jpg` (2392×1344) | [`iso/live-build/config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fuji.jpg`](iso/live-build/config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fuji.jpg) | **Sin identificar.** Ilustración al estilo ukiyo-e (monte Fuji y la gran ola) elegida por Juan José Duque y descargada de Pinterest el 2026-12-02 | 2026-12-02 | **Sin determinar** |
 
-- Una **araña** colgando de su hilo sobre una telaraña tenue: el logo que quería el equipo. Diseño
-  original, solo geometría; no copia ninguna imagen.
-- Dos líneas de texto en **DejaVu Sans** (`fonts-dejavu-core`, ya en la ISO). Viaja como SVG, sin
-  PNG generado: lo dibuja xfdesktop, sin nada que cargar de la red.
-- El hook `0120-nimbo-fondo` lo pone en lugar del fondo de Xfce con `dpkg-divert` (vale para
+- SHA-256 `2d93803f0e21f528f263c6c81893a0abe5b83628e71fbbd5f98c4e40e6d7ab8b`, sin metadatos de autoría.
+- **Pendiente:** identificar al autor y la licencia, o sustituirla por una obra con licencia libre, antes
+  de cualquier distribución más allá de la presentación. Es la única pieza de la ISO sin procedencia
+  comprobable.
+- El hook `0120-nimbo-fondo` la pone en lugar del fondo de Xfce con `dpkg-divert` (vale para
   cualquier monitor). Test: `iso/live-build/tests/test-fondo.sh`.
 
 ## Reconocimiento a Emmanuel Cardozo
