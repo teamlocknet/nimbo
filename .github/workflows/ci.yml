@@ -154,6 +154,9 @@ jobs:
       - name: Cada atajo de teclado abre un programa de la ISO; capturas sin red
         run: ./iso/live-build/tests/test-atajos.sh
 
+      - name: Fondo de escritorio de nimbo en cualquier monitor (dpkg-divert)
+        run: ./iso/live-build/tests/test-fondo.sh
+
       - name: Wi-Fi a demanda con radios apagadas al arrancar (ADR-023)
         run: ./iso/live-build/tests/test-wifi.sh
 
