@@ -54,6 +54,17 @@ mousepad
 evince
 ristretto
 
+# --- Atajos de teclado que abren algo (1-dic) ---
+# Imprimir pantalla, Ctrl+Mayús+Esc y Ctrl+Alt+Esc apuntaban a programas que no venían. Las
+# capturas van con nimbo-captura (usr/bin): maim + xdotool, sin ninguna función de red;
+# xfce4-screenshooter se deja fuera porque ofrece subir la imagen a Imgur. Medido en bookworm con
+# recommends=false, sobre lo que ya trae la ISO: maim + xdotool 6 paquetes (1 MiB),
+# xfce4-taskmanager 1, x11-utils (xkill) 4. Ninguno arranca solo. test-atajos.sh lo exige.
+maim
+xdotool
+xfce4-taskmanager
+x11-utils
+
 # --- Sonido y energía (28-nov) ---
 # Sin servidor de sonido la ISO no sonaba (solo traía libasound2). PipeWire, con su capa de
 # PulseAudio (Firefox y el control de volumen hablan ese protocolo) y WirePlumber. Los huecos
