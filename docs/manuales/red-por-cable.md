@@ -27,8 +27,8 @@ nimbo-red: enp0s3 apagada. El equipo queda sin red.
 
 ## Bueno saber
 
-- **Solo cable.** El Wi-Fi no está soportado en esta versión: con una tarjeta Wi-Fi,
-  `nimbo-red` se niega.
+- **Solo cable.** El Wi-Fi se enciende desde el icono de red de la barra, no con
+  `nimbo-red`: con una tarjeta Wi-Fi, `nimbo-red` se niega y te manda al icono.
 - Pide la dirección por DHCP y espera **30 s como máximo**. Si no llega, apaga la tarjeta y
   lo dice: revisa el cable o el router.
 - **Al reiniciar, el equipo vuelve a quedar sin red.** No se guarda ninguna configuración.
