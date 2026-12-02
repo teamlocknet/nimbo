@@ -55,7 +55,8 @@ def elegir(pedida: str | None, sys_net: Path) -> str | None:
             print(f"nimbo-red: no existe la interfaz {pedida!r}.")
             return None
         if es_wifi(sys_net, pedida):
-            print(f"nimbo-red: {pedida} es Wi-Fi. En esta versión solo hay red por cable.")
+            print(f"nimbo-red: {pedida} es Wi-Fi. nimbo-red es solo para el cable; el Wi-Fi se "
+                  "enciende desde el icono de red de la barra.")
             return None
         if not CABLE.match(pedida):
             print(f"nimbo-red: {pedida} no es una interfaz por cable.")
@@ -63,7 +64,8 @@ def elegir(pedida: str | None, sys_net: Path) -> str | None:
         return pedida
     cable = interfaces_cable(sys_net)
     if not cable:
-        print("nimbo-red: no hay ninguna interfaz por cable. En esta versión solo hay red por cable.")
+        print("nimbo-red: no hay ninguna interfaz por cable. Para el Wi-Fi, usa el icono de red "
+              "de la barra.")
         return None
     if len(cable) > 1:
         print(f"nimbo-red: hay varias interfaces por cable ({', '.join(cable)}). "

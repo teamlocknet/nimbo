@@ -1,3 +1,10 @@
+nimbo-red (0.1.2-1) unstable; urgency=medium
+
+  * Sin cable o con una interfaz Wi-Fi, manda al icono de red de la barra: desde
+    ADR-023 el Wi-Fi existe y lo lleva NetworkManager.
+
+ -- Juan José Duque <jd1020157@gmail.com>  Tue, 01 Dec 2026 12:00:00 -0500
+
 nimbo-red (0.1.1-1) unstable; urgency=medium
 
   * estado: ve la red levantada fuera de nimbo-red (live-boot en el live).
