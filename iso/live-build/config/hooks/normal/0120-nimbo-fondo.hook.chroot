@@ -1,0 +1,19 @@
+#!/bin/sh
+# 0120-nimbo-fondo.hook.chroot — el escritorio arranca con el fondo de nimbo (el Fuji).
+#
+# Corre en build-time DENTRO del chroot. Determinista: una desviación de dpkg y un symlink.
+#
+# xfdesktop 4.18 tiene su fondo por defecto fijado en el código:
+# /usr/share/backgrounds/xfce/xfce-shapes.svg (de xfdesktop4-data). Configurarlo por xfconf
+# obliga a nombrar cada monitor (monitorVirtual-1, monitoreDP-1…), así que se desvía el fichero:
+# dpkg aparta el de Debian a .debian y en su sitio queda un enlace al nuestro, que llega por
+# includes.chroot. Es un JPEG: gdk-pixbuf lo reconoce por el contenido aunque el nombre acabe
+# en .svg (comprobado en bookworm). Vale para cualquier monitor, en el live y en el instalado (va en el
+# squashfs), y una actualización de xfdesktop4-data respeta la desviación.
+# Test: tests/test-fondo.sh.
+set -e
+
+echo "P: [hook] fondo — xfce-shapes.svg -> /usr/share/backgrounds/nimbo/nimbo-fuji.jpg"
+test -f /usr/share/backgrounds/nimbo/nimbo-fuji.jpg
+dpkg-divert --package nimbo --rename --divert /usr/share/backgrounds/xfce/xfce-shapes.svg.debian --add /usr/share/backgrounds/xfce/xfce-shapes.svg
+ln -s /usr/share/backgrounds/nimbo/nimbo-fuji.jpg /usr/share/backgrounds/xfce/xfce-shapes.svg
