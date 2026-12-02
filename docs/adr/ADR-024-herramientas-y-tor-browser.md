@@ -124,6 +124,11 @@ aparecen son bibliotecas cliente (`mysql-common`, `libssh`).
   - Sin «Nuevo circuito» ni mapa del circuito en Tor Browser (necesitan el puerto de control).
   - Herramientas de ataque en el sistema: es su propósito, pero ninguna se instala con permisos
     especiales (sin setuid nuevos; `dumpcap` solo para root).
+  - **Wireshark trae rutas con espacios** (`profiles/No Reassembly/…`) y el sortfile del squashfs
+    (ADR-002) no las admitía: el primer build de CI se paró en mksquashfs. `auto/build` escribe
+    ahora el espacio como `\ ` (comprobado en mksquashfs 4.5.1: se resuelve, se aplica y es
+    determinista) y su guardia mira la ruta entera. Un árbol sin espacios da el mismo sortfile
+    de antes (`test-auto-build-sortfile.sh`).
 - **No cambia:** `v1.0.0`; el modo Tor y `nimbo-leakcheck` siguen igual.
 
 ## Fecha

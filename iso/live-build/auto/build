@@ -75,23 +75,31 @@ rm -f chroot/var/cache/apt/pkgcache.bin chroot/var/cache/apt/srcpkgcache.bin
 # árbol que produce debootstrap) => se genera aquí desde el chroot real. config/ está
 # en .gitignore, así que no se commitea.
 #
-# Guard fail-loud: el formato del sortfile es «ruta prioridad» separado por espacios;
-# un nombre de fichero con espacios rompería el orden EN SILENCIO. Preferimos abortar
-# (determinismo primero) a perder reproducibilidad sin avisar. En un bookworm mínimo
-# (solo main, sin escritorio ni recommends) no se esperan; si aparecieran, se decide
-# el escape en una vuelta aparte.
-if find chroot -xdev -type f -name '* *' -print -quit | grep -q .; then
-    echo "ERROR (auto/build): hay ficheros con espacios en el nombre en el rootfs;" >&2
-    echo "  el sortfile de mksquashfs no los soporta. Abortando (determinismo primero)." >&2
-    find chroot -xdev -type f -name '* *' >&2
+# Formato del sortfile: «ruta prioridad», separado por un espacio. Los espacios de la
+# RUTA se escriben «\ », que mksquashfs 4.5.1 entiende (comprobado el 1-dic: la entrada se
+# resuelve, se aplica y el resultado es determinista). Wireshark trae
+# /usr/share/wireshark/profiles/No Reassembly/… (ADR-024).
+# Guard fail-loud: barra invertida, tabulador o salto de línea en CUALQUIER parte de la ruta
+# (-path, no -name: un espacio en una carpeta se colaba) no se pueden escapar sin
+# ambigüedad. Preferimos abortar (determinismo primero) a perder el orden en silencio.
+# Test: tests/test-auto-build-sortfile.sh.
+tab="$(printf '\t')"
+nl="$(printf '\nx')"; nl="${nl%x}"
+if find chroot -xdev \( -path '*\\*' -o -path "*${tab}*" -o -path "*${nl}*" \) -print -quit | grep -q .; then
+    echo "ERROR (auto/build): hay rutas con barra invertida, tabulador o salto de línea en el" >&2
+    echo "  rootfs; el sortfile de mksquashfs no las admite. Abortando (determinismo primero)." >&2
+    find chroot -xdev \( -path '*\\*' -o -path "*${tab}*" -o -path "*${nl}*" \) >&2
     exit 1
 fi
 
 mkdir -p config/rootfs
 # %p arranca en «chroot/...», que es exactamente como mksquashfs recorre su dir fuente.
 # Prioridad 0 para todos: al estar TODOS listados, el orden lo fija el sortfile (no el
-# readdir). LC_ALL=C => orden de bytes estable e independiente del locale.
-find chroot -xdev -type f -printf '%p 0\n' | LC_ALL=C sort > config/rootfs/squashfs.sort
+# readdir). LC_ALL=C => orden de bytes estable e independiente del locale. Se ordena ANTES
+# de escapar: sin espacios en las rutas, el sortfile sale idéntico al de siempre. El sed
+# escapa todos los espacios y devuelve el último (« 0», el separador) a su forma.
+find chroot -xdev -type f -printf '%p 0\n' | LC_ALL=C sort | sed 's/ /\\ /g; s/\\ 0$/ 0/' \
+    > config/rootfs/squashfs.sort
 echo ">> auto/build: squashfs.sort generado con $(wc -l < config/rootfs/squashfs.sort) entradas"
 
 etapa installer noauto "${@}"
