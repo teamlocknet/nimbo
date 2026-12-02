@@ -151,6 +151,9 @@ jobs:
       - name: LibreOffice en español y sin imágenes remotas
         run: ./iso/live-build/tests/test-ofimatica.sh
 
+      - name: Cada atajo de teclado abre un programa de la ISO; capturas sin red
+        run: ./iso/live-build/tests/test-atajos.sh
+
       - name: Sortfile del squashfs con rutas con espacios (ADR-002, ADR-024)
         run: ./iso/live-build/tests/test-auto-build-sortfile.sh
 

@@ -15,8 +15,8 @@ la red privada del equipo— se pide a mano:
 - Pide **una** concesión DHCP, con 30 s como máximo. Si no llega, baja la interfaz y lo dice.
 - No escribe en `/etc/network/interfaces` ni deja servicios: la concesión y el PID viven en
   `/run/nimbo-red/`. **Al reiniciar, el equipo vuelve a quedar sin red.**
-- **Solo cable.** Con una interfaz Wi-Fi se niega: Wi-Fi está fuera de v1 (no hay
-  `wpasupplicant`).
+- **Solo cable.** Con una interfaz Wi-Fi se niega y manda al icono de red de la barra: el
+  Wi-Fi lo lleva NetworkManager ([ADR-023](../../docs/adr/ADR-023-wifi-bluetooth-a-demanda.md)).
 - **En el live** la red sí arranca levantada: `live-boot` deja la interfaz en `ifupdown`
   (`ifup@<interfaz>`) con su propio `dhclient`. `estado` mira las direcciones reales del
   kernel y lo dice ("levantada fuera de nimbo-red"); `off` hace `ifdown` cuando la interfaz

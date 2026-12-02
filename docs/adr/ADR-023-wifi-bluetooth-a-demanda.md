@@ -1,7 +1,7 @@
 # ADR-023 — Wi-Fi y Bluetooth a demanda, con firmware no libre documentado
 
-**Estado:** Propuesto (decisiones de Juan José del 28-nov; pasa a Aceptado cuando lo vea en la
-VM) · **Dueño:** Juan José (núcleo) · **Corrige:** [ADR-018](ADR-018-firmware-explicito.md) y
+**Estado:** Aceptado (1-dic: Juan José vio el icono de red y Bluetooth en la ISO de CI de `main`,
+[evidencia](../../repro/evidencia/2026-12-01-ci-main-6939853.md); decisiones del 28-nov) · **Dueño:** Juan José (núcleo) · **Corrige:** [ADR-018](ADR-018-firmware-explicito.md) y
 [ADR-019](ADR-019-red-a-demanda.md)
 
 ## Contexto
@@ -97,4 +97,4 @@ Se dejan fuera a propósito `modemmanager` y `ppp` («Recomienda» de NetworkMan
 
 ## Fecha
 
-2026-11-29
+2026-11-29 · Aceptado el 2026-12-01
