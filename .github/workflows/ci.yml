@@ -160,6 +160,9 @@ jobs:
       - name: Herramientas de auditoría del set básico (ADR-024)
         run: ./iso/live-build/tests/test-herramientas.sh
 
+      - name: Apartado «Auditoría» en el menú de aplicaciones (ADR-024)
+        run: ./iso/live-build/tests/test-menu-auditoria.sh
+
       - name: Tor Browser fijado, verificado y solo por el modo Tor (ADR-024)
         run: ./iso/live-build/tests/test-tor-browser.sh
 
