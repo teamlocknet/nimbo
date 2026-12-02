@@ -151,6 +151,12 @@ jobs:
       - name: LibreOffice en español y sin imágenes remotas
         run: ./iso/live-build/tests/test-ofimatica.sh
 
+      - name: Herramientas de auditoría del set básico (ADR-024)
+        run: ./iso/live-build/tests/test-herramientas.sh
+
+      - name: Tor Browser fijado, verificado y solo por el modo Tor (ADR-024)
+        run: ./iso/live-build/tests/test-tor-browser.sh
+
       - name: Wi-Fi a demanda con radios apagadas al arrancar (ADR-023)
         run: ./iso/live-build/tests/test-wifi.sh
 
