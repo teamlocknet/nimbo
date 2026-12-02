@@ -151,6 +151,9 @@ jobs:
       - name: LibreOffice en español y sin imágenes remotas
         run: ./iso/live-build/tests/test-ofimatica.sh
 
+      - name: Cada atajo de teclado abre un programa de la ISO; capturas sin red
+        run: ./iso/live-build/tests/test-atajos.sh
+
       - name: Wi-Fi a demanda con radios apagadas al arrancar (ADR-023)
         run: ./iso/live-build/tests/test-wifi.sh
 
