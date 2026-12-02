@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Nmap — escáner de red
+Comment=Descubre equipos y puertos abiertos en una red
+Icon=system-search
+Exec=sh -c "nmap -h; exec bash"
+Terminal=true
+Categories=X-Nimbo-Auditoria;

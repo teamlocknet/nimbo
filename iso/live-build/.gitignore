@@ -56,6 +56,8 @@ config/package-lists/*
 # Paso 3C.1: lista del instalador (Calamares + lo mínimo que necesita).
 !config/package-lists/installer.list.chroot
 !config/package-lists/audit.list.chroot
+# ADR-024: herramientas de auditoría.
+!config/package-lists/herramientas.list.chroot
 #
 # EXCEPCIÓN 4 (Paso 3C.1, ADR-006): pinning de la excepción de backports. La LISTA de
 # origen (nimbo-backports.list.chroot) la genera auto/config desde snapshot.env y NO se
@@ -81,8 +83,11 @@ config/includes.chroot/**
 !config/includes.chroot/usr/lib/nimbo/calamares/**
 !config/includes.chroot/usr/bin/nimbo-instalar
 !config/includes.chroot/usr/bin/nimbo-captura
+!config/includes.chroot/usr/bin/nimbo-tor-browser
 !config/includes.chroot/usr/share/applications/nimbo-instalar.desktop
 !config/includes.chroot/usr/share/applications/nimbo-instalar-sincifrar.desktop
+!config/includes.chroot/usr/share/applications/nimbo-tor-browser.desktop
+!config/includes.chroot/etc/xdg/menus/applications-merged/nimbo-auditoria.menu
 # ADR-020: lista única de módulos propios (build, hook 0185 y verificadores).
 !config/includes.chroot/usr/share/nimbo/modulos.list
 # H-002 / ADR-009: mensajes honestos al desbloquear el disco en el initramfs (initramfs-tools).
@@ -129,3 +134,5 @@ config/hooks/**
 local/
 !config/includes.chroot/usr/local/
 !config/includes.chroot/usr/local/share/applications/*.desktop
+# ADR-024: apartado «Auditoría» del menú (garcon lee applications-merged).
+!config/includes.chroot/usr/local/share/desktop-directories/*.directory

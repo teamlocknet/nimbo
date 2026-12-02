@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=sqlmap — inyección SQL
+Comment=Busca fallos de inyección SQL en aplicaciones web
+Icon=applications-system
+Exec=sh -c "sqlmap -h; exec bash"
+Terminal=true
+Categories=X-Nimbo-Auditoria;

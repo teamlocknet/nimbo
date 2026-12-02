@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Hydra — contraseñas en servicios de red
+Comment=Prueba contraseñas contra servicios de red (SSH, FTP, web…)
+Icon=dialog-password
+Exec=sh -c "hydra -h; exec bash"
+Terminal=true
+Categories=X-Nimbo-Auditoria;
