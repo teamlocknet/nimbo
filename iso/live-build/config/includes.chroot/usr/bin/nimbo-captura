@@ -1,0 +1,30 @@
+#!/bin/sh
+# nimbo-captura — captura de pantalla sin red (atajos Imprimir, Alt+Imprimir y Mayús+Imprimir).
+#
+# Guarda la imagen en ~/Capturas/AAAA-MM-DD_HHMMSS.png y la abre en el visor. Usa maim, que no
+# tiene ninguna función de red (xfce4-screenshooter ofrece subir la imagen a Imgur). Nunca
+# sobrescribe una captura: si ya existe el nombre, añade -2, -3…
+#
+# Uso: nimbo-captura [pantalla|ventana|zona]
+set -eu
+
+modo="${1:-pantalla}"
+case "$modo" in
+    pantalla|ventana|zona) ;;
+    *) echo "uso: nimbo-captura [pantalla|ventana|zona]" >&2; exit 2 ;;
+esac
+
+dir="$HOME/Capturas"
+mkdir -p "$dir"
+base="$dir/$(date +%Y-%m-%d_%H%M%S)"
+f="$base.png"
+n=2
+while [ -e "$f" ]; do f="$base-$n.png"; n=$((n + 1)); done
+
+case "$modo" in
+    pantalla) maim --hidecursor "$f" ;;
+    ventana)  maim --hidecursor --window="$(xdotool getactivewindow)" "$f" ;;
+    zona)     maim --hidecursor --select "$f" ;;
+esac
+
+exec ristretto "$f"

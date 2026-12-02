@@ -80,6 +80,7 @@ config/includes.chroot/**
 !config/includes.chroot/etc/calamares/**
 !config/includes.chroot/usr/lib/nimbo/calamares/**
 !config/includes.chroot/usr/bin/nimbo-instalar
+!config/includes.chroot/usr/bin/nimbo-captura
 !config/includes.chroot/usr/share/applications/nimbo-instalar.desktop
 !config/includes.chroot/usr/share/applications/nimbo-instalar-sincifrar.desktop
 # ADR-020: lista única de módulos propios (build, hook 0185 y verificadores).
