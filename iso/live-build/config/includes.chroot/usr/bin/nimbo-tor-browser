@@ -1,0 +1,61 @@
+#!/bin/sh
+# nimbo-tor-browser — abre Tor Browser por el modo Tor de nimbo (ADR-024).
+#
+# Tor Browser viaja comprimido en /usr/share/nimbo/tor-browser (versión, SHA-256 y firma
+# fijados al compilar). La primera vez se comprueba el SHA y se descomprime en
+# ~/.local/share/nimbo/tor-browser, porque Tor Browser escribe en su propia carpeta.
+#
+# Sale SIEMPRE por el Tor del sistema (127.0.0.1:9050) y no arranca el suyo
+# (TOR_PROVIDER=none): así el cortafuegos del modo Tor y nimbo-leakcheck siguen siendo la única
+# puerta. Por eso solo abre con el modo Tor encendido. El actualizador va apagado: la versión
+# cambia con la ISO. NIMBO_TB_PAQ cambia la carpeta del paquete (solo para las pruebas).
+set -eu
+
+PAQ="${NIMBO_TB_PAQ:-/usr/share/nimbo/tor-browser}"
+DEST="${XDG_DATA_HOME:-$HOME/.local/share}/nimbo/tor-browser"
+
+aviso() {
+    echo "nimbo-tor-browser: $1" >&2
+    notify-send -i dialog-warning "Tor Browser" "$1" 2>/dev/null || true
+    exit 1
+}
+
+[ "$(id -u)" -ne 0 ] || aviso "no se abre como administrador (root). Ábrelo con tu usuario."
+systemctl is-active --quiet nimbo-modo-tor.service \
+    || aviso "Tor Browser sale por el modo Tor de nimbo, que está apagado. Enciéndelo en una terminal con: sudo nimbo-tor on"
+
+# shellcheck disable=SC1091
+. "$PAQ/version.env"
+
+if [ "$(cat "$DEST/.version" 2>/dev/null || true)" != "$TB_VERSION" ]; then
+    echo "$TB_SHA256  $PAQ/tor-browser.tar.xz" | sha256sum -c --quiet >/dev/null 2>&1 \
+        || aviso "el paquete de Tor Browser no coincide con su huella (SHA-256). No se abre."
+    mkdir -p "${DEST%/*}"
+    tmp="$(mktemp -d "${DEST%/*}/.tor-browser.XXXXXX")"
+    tar -xJf "$PAQ/tor-browser.tar.xz" -C "$tmp"
+    B="$tmp/tor-browser/Browser"
+    mkdir -p "$B/TorBrowser/Data/Browser/profile.default" "$B/distribution"
+    cat > "$B/TorBrowser/Data/Browser/profile.default/user.js" <<'EOF'
+// nimbo (ADR-024): el Tor del modo Tor de nimbo, no uno propio.
+user_pref("network.proxy.type", 1);
+user_pref("network.proxy.socks", "127.0.0.1");
+user_pref("network.proxy.socks_port", 9050);
+user_pref("network.proxy.socks_version", 5);
+user_pref("network.proxy.socks_remote_dns", true);
+user_pref("network.proxy.failover_direct", false);
+EOF
+    cat > "$B/distribution/policies.json" <<'EOF'
+{
+  "policies": {
+    "DisableAppUpdate": true
+  }
+}
+EOF
+    rm -rf "$DEST"
+    mv "$tmp/tor-browser" "$DEST"
+    rmdir "$tmp"
+    echo "$TB_VERSION" > "$DEST/.version"
+fi
+
+cd "$DEST/Browser"
+exec env TOR_PROVIDER=none TOR_SKIP_LAUNCH=1 TOR_SKIP_CONTROLPORTTEST=1 ./start-tor-browser --detach "$@"
