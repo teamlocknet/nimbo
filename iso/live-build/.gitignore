@@ -92,6 +92,10 @@ config/includes.chroot/**
 !config/includes.chroot/usr/share/nimbo/modulos.list
 # Fondo de escritorio de nimbo (hook 0120).
 !config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fuji.jpg
+!config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-volcan.jpg
+!config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-barco.jpg
+!config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-pradera.jpg
+!config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-moto.jpg
 # H-002 / ADR-009: mensajes honestos al desbloquear el disco en el initramfs (initramfs-tools).
 !config/includes.chroot/etc/initramfs-tools/hooks/nimbo-cryptsetup-honesto
 !config/includes.chroot/etc/initramfs-tools/scripts/local-top/nimbo-aviso-ram
