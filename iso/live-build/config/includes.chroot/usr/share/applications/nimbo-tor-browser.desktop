@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Tor Browser
+Comment=Navega por el modo Tor de nimbo con el navegador del Tor Project
+Comment[en]=Browse through nimbo's Tor mode with the Tor Project's browser
+Exec=nimbo-tor-browser
+Icon=web-browser
+Terminal=false
+Categories=Network;WebBrowser;

@@ -1,0 +1,24 @@
+# herramientas.list.chroot — herramientas de auditoría del set básico (ADR-024, 1-dic).
+#
+# Todas de Debian bookworm main, con recommends=false (auto/config). Ninguna arranca un
+# servicio ni abre puertos (lo comprueba verify-hermetismo-in-qemu.sh). Medido en bookworm
+# sobre lo que ya trae la ISO: 83 paquetes nuevos, ~309 MiB instalados.
+# hashcat se deja FUERA (decisión de Juan José): +474 MiB por OpenCL (pocl + LLVM) para usar
+# la CPU, que es lo que ya hace john. Wireshark queda con la respuesta por defecto de Debian:
+# solo root captura (dumpcap sin capacidades).
+
+# Red: descubrir equipos y puertos, ver y capturar tráfico, probar conexiones a mano.
+nmap
+wireshark
+tcpdump
+netcat-openbsd
+
+# Contraseñas: fuerza de contraseñas (CPU) y contra servicios de red.
+john
+hydra
+
+# Aplicaciones web: inyección SQL.
+sqlmap
+
+# Lo necesita nimbo-tor-browser para descomprimir Tor Browser (la ISO no lo traía).
+xz-utils

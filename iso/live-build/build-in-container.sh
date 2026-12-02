@@ -23,6 +23,10 @@ cd "$HERE"
 # security/hardening/3b2/ (una sola fuente; ADR-014). Ambos se montan de solo lectura.
 PACKAGES_SOURCE="$(cd "$HERE/../../packages" && pwd)"
 HARDENING_SOURCE="$(cd "$HERE/../../security/hardening/3b2" && pwd)"
+# Tor Browser fijado (ADR-024): versión, SHA-256 y clave en iso/tor-browser/. Se descarga en el
+# anfitrión a una caché por SHA (una vez) y se verifica e instala dentro del contenedor.
+TOR_BROWSER_SOURCE="$(cd "$HERE/../tor-browser" && pwd)"
+TOR_BROWSER_CACHE="${NIMBO_TB_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/nimbo-tor-browser}"
 SRC_VOL=":ro"
 [ "${CONTAINER_ENGINE:-podman}" != podman ] || SRC_VOL=":ro,Z"
 
@@ -68,6 +72,7 @@ export NIMBO_ESPEJO="${NIMBO_ESPEJO:-}"
 echo ">> Origen paquetes  : ${NIMBO_ESPEJO:-snapshot.debian.org (directo)}"
 echo ">> SOURCE_DATE_EPOCH  : $SOURCE_DATE_EPOCH ($(date -u -d "@$SOURCE_DATE_EPOCH" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || echo '?'))"
 echo ">> Directorio montado : $HERE -> /build"
+"$TOR_BROWSER_SOURCE/tor-browser.sh" descargar "$TOR_BROWSER_CACHE"
 
 # --- Sistema de archivos del directorio de build (ADR-007, hallazgo H-001) -------
 # El chroot vive aquí, así que hereda este sistema de archivos. En btrfs los directorios
@@ -100,6 +105,8 @@ exec "$ENGINE" run --rm "${TTY_OPT[@]}" \
     -v "$HERE":/build"$VOL_OPT" \
     -v "$PACKAGES_SOURCE:/src/packages$SRC_VOL" \
     -v "$HARDENING_SOURCE:/src/hardening-3b2$SRC_VOL" \
+    -v "$TOR_BROWSER_SOURCE:/src/tor-browser$SRC_VOL" \
+    -v "$TOR_BROWSER_CACHE:/src/tor-browser-cache$SRC_VOL" \
     -w /build \
     -e SOURCE_DATE_EPOCH \
     -e NIMBO_SNAPSHOT \
@@ -160,6 +167,8 @@ exec "$ENGINE" run --rm "${TTY_OPT[@]}" \
         install -D -m 0644 "$H/pam/nimbo-faillock" "$I/usr/share/pam-configs/nimbo-faillock"
         install -D -m 0644 "$H/pam/nimbo-faillock-preauth" "$I/usr/share/pam-configs/nimbo-faillock-preauth"
         install -D -m 0755 "$H/verify-hardening.sh" "$I/usr/lib/nimbo/verify-hardening"
+        # Tor Browser (ADR-024): SHA-256 y firma del Tor Project, o el build se para.
+        /src/tor-browser/tor-browser.sh instalar /src/tor-browser-cache "$I"
         lb build
         echo
         # Segunda barrera: auto/build ya corta en la etapa que falla, pero si lb build

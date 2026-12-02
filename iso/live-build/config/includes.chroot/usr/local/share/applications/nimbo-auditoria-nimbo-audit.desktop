@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=nimbo-audit — caso con evidencia
+Comment=Crea el caso, guarda cada prueba con su huella y detecta alteraciones
+Icon=security-high
+Exec=sh -c "nimbo-audit --help; exec bash"
+Terminal=true
+Categories=X-Nimbo-Auditoria;

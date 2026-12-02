@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=tcpdump — captura de tráfico
+Comment=Captura el tráfico de red desde la terminal (con sudo)
+Icon=network-wired
+Exec=sh -c "tcpdump --help; echo; echo 'Para capturar: sudo tcpdump -i <interfaz>'; exec bash"
+Terminal=true
+Categories=X-Nimbo-Auditoria;
