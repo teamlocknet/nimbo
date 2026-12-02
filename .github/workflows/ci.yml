@@ -166,6 +166,9 @@ jobs:
       - name: Tor Browser fijado, verificado y solo por el modo Tor (ADR-024)
         run: ./iso/live-build/tests/test-tor-browser.sh
 
+      - name: Fondo de escritorio de nimbo en cualquier monitor (dpkg-divert)
+        run: ./iso/live-build/tests/test-fondo.sh
+
       - name: Wi-Fi a demanda con radios apagadas al arrancar (ADR-023)
         run: ./iso/live-build/tests/test-wifi.sh
 
