@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=John the Ripper — contraseñas
+Comment=Comprueba la fuerza de contraseñas con la CPU
+Icon=dialog-password
+Exec=sh -c "john; exec bash"
+Terminal=true
+Categories=X-Nimbo-Auditoria;

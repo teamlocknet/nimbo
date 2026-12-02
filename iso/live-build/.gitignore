@@ -87,6 +87,7 @@ config/includes.chroot/**
 !config/includes.chroot/usr/share/applications/nimbo-instalar.desktop
 !config/includes.chroot/usr/share/applications/nimbo-instalar-sincifrar.desktop
 !config/includes.chroot/usr/share/applications/nimbo-tor-browser.desktop
+!config/includes.chroot/etc/xdg/menus/applications-merged/nimbo-auditoria.menu
 # ADR-020: lista única de módulos propios (build, hook 0185 y verificadores).
 !config/includes.chroot/usr/share/nimbo/modulos.list
 # H-002 / ADR-009: mensajes honestos al desbloquear el disco en el initramfs (initramfs-tools).
@@ -133,3 +134,5 @@ config/hooks/**
 local/
 !config/includes.chroot/usr/local/
 !config/includes.chroot/usr/local/share/applications/*.desktop
+# ADR-024: apartado «Auditoría» del menú (garcon lee applications-merged).
+!config/includes.chroot/usr/local/share/desktop-directories/*.directory

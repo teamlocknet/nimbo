@@ -1,0 +1,7 @@
+[Desktop Entry]
+Version=1.0
+Type=Directory
+Name=Auditoría
+Name[en]=Security audit
+Comment=Herramientas para auditar la seguridad de una red o una aplicación
+Icon=security-high

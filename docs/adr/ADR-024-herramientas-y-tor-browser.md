@@ -65,6 +65,9 @@ aparecen son bibliotecas cliente (`mysql-common`, `libssh`).
    pregunta de debconf: **solo root captura** (`dumpcap` sin capacidades; se comprueba con
    `getcap` en la VM). El auditor captura con `sudo` a propósito.
    `xz-utils` entra también: el lanzador de Tor Browser lo necesita y la ISO no lo traía.
+   En el menú, un apartado propio **«Auditoría»**, como en Kali (pedido de Juan José, 1-dic):
+   `/etc/xdg/menus/applications-merged/nimbo-auditoria.menu` (garcon lo lee sin tocar el menú de
+   Debian), con Wireshark y una entrada por herramienta de terminal que abre su ayuda.
 2. **Tor Browser, opción B:**
    - `iso/tor-browser/version.env` con la versión, la URL y el SHA-256; la clave pública del
      Tor Project versionada al lado, para que cualquiera repita la comprobación de la firma.

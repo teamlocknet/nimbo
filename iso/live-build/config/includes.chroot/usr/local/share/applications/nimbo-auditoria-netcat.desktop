@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Netcat — conexiones a mano
+Comment=Abre conexiones TCP o UDP para probar un servicio
+Icon=utilities-terminal
+Exec=sh -c "nc -h; exec bash"
+Terminal=true
+Categories=X-Nimbo-Auditoria;

@@ -1,0 +1,23 @@
+<!DOCTYPE Menu PUBLIC "-//freedesktop//DTD Menu 1.0//EN"
+  "http://www.freedesktop.org/standards/menu-spec/1.0/menu.dtd">
+<!-- nimbo (ADR-024): apartado «Auditoría» del menú, como en Kali. garcon lee
+     applications-merged/: así no se toca xfce-applications.menu (conffile de Debian).
+     Las entradas de terminal llevan la categoría X-Nimbo-Auditoria; Wireshark es la de Debian
+     y sale de «Internet» para no aparecer dos veces. -->
+<Menu>
+    <Name>Xfce</Name>
+    <Menu>
+        <Name>Auditoria</Name>
+        <Directory>nimbo-auditoria.directory</Directory>
+        <Include>
+            <Category>X-Nimbo-Auditoria</Category>
+            <Filename>org.wireshark.Wireshark.desktop</Filename>
+        </Include>
+    </Menu>
+    <Menu>
+        <Name>Network</Name>
+        <Exclude>
+            <Filename>org.wireshark.Wireshark.desktop</Filename>
+        </Exclude>
+    </Menu>
+</Menu>
