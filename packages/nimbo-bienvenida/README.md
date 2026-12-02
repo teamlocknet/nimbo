@@ -4,8 +4,9 @@ Recorrido de bienvenida y manual de usuario de nimbo ([ADR-022](../../docs/adr/A
 
 Al iniciar sesión por primera vez se abre una ventana de varias páginas, al estilo del
 recorrido de Fedora, que explica en lenguaje sencillo para qué sirve nimbo y cómo usar cada
-módulo: disco cifrado, red a demanda, navegación segura y Tor, auditoría con evidencia, red
-privada del equipo y actualización sin internet. Cada página enseña sus órdenes en una caja
+módulo: disco cifrado, red a demanda, Wi-Fi y Bluetooth, navegación segura y Tor Browser,
+herramientas de auditoría, auditoría con evidencia, red privada del equipo y actualización sin
+internet. Cada página enseña sus órdenes en una caja
 que se puede copiar.
 
 ```

@@ -22,7 +22,12 @@ RAIZ = next(d for d in pathlib.Path(__file__).resolve().parents if (d / "debian"
 ORDENES_DE_LA_ISO = {
     "nimbo-red", "nimbo-tor", "nimbo-navegar-tor", "nimbo-leakcheck",
     "nimbo-audit", "nimbo-net", "nimbo-update-offline", "nimbo-bienvenida",
+    # ADR-024: Tor Browser y herramientas de auditoría.
+    "nimbo-tor-browser", "nmap", "tcpdump", "wireshark",
 }
+
+# ADR-024: lo que trae el menú «Auditoría». El manual las nombra todas.
+HERRAMIENTAS = ("Wireshark", "Nmap", "tcpdump", "Netcat", "John", "Hydra", "sqlmap")
 
 
 # --- contenido ----------------------------------------------------------------------------
@@ -56,6 +61,38 @@ def test_solo_ensena_ordenes_que_trae_la_iso():
         for o in p.ordenes:
             nombre = re.sub(r"^sudo ", "", o).split()[0]
             assert nombre in ORDENES_DE_LA_ISO, (p.id, o)
+
+
+def _pagina(id_):
+    return next(p for p in contenido.PAGINAS if p.id == id_)
+
+
+def test_wifi_y_bluetooth_tienen_su_pagina():
+    # ADR-023: las radios arrancan apagadas; el manual dice cómo encenderlas.
+    p = _pagina("wifi")
+    assert "Wi-Fi" in p.texto and "Bluetooth" in p.texto
+    assert "apagad" in p.texto
+
+
+def test_navegacion_explica_tor_browser():
+    # ADR-024: solo abre con el modo Tor encendido.
+    p = _pagina("navegacion")
+    assert "Tor Browser" in p.texto
+    assert "nimbo-tor-browser" in p.ordenes
+    assert p.ordenes.index("sudo nimbo-tor on") < p.ordenes.index("nimbo-tor-browser")
+
+
+def test_herramientas_tienen_su_pagina():
+    p = _pagina("herramientas")
+    assert "Auditoría" in p.texto
+    for h in HERRAMIENTAS:
+        assert h in p.texto, h
+    # nimbo arranca sin red: primero se enciende.
+    assert p.ordenes[0] == "sudo nimbo-red on"
+
+
+def test_listo_dice_donde_cambiar_el_fondo():
+    assert "Configuración → Escritorio" in _pagina("listo").texto
 
 
 def test_no_menciona_nimbo_tpm_setup():
