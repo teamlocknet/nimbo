@@ -54,6 +54,21 @@ def test_sin_interfaz_por_cable_falla(tmp_path, capsys):
     assert "no hay ninguna interfaz por cable" in capsys.readouterr().out
 
 
+def test_sin_cable_manda_al_icono_de_red(tmp_path, capsys):
+    """Desde ADR-023 el Wi-Fi existe: el mensaje no puede decir que solo hay cable."""
+    correr(tmp_path, ["on"], ifaces=("lo", "wlp2s0:wifi"))
+    out = capsys.readouterr().out
+    assert "solo hay red por cable" not in out
+    assert "icono de red" in out
+
+
+def test_wifi_pedida_manda_al_icono_de_red(tmp_path, capsys):
+    correr(tmp_path, ["on", "wlp2s0"], ifaces=("enp0s3", "wlp2s0:wifi"))
+    out = capsys.readouterr().out
+    assert "solo hay red por cable" not in out
+    assert "icono de red" in out
+
+
 def test_varias_interfaces_exige_elegir(tmp_path, capsys):
     rc, r = correr(tmp_path, ["on"], ifaces=("enp0s3", "enp0s4"))
     assert rc == 1 and r.llamadas == []
