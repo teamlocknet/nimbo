@@ -25,9 +25,11 @@ para que su procedencia sea comprobable antes de una release firmada.
 
 | Recurso en la ISO | Fuente en el repo | Autoría | Fecha | Licencia |
 |---|---|---|---|---|
-| `usr/share/backgrounds/nimbo/nimbo-fuji.jpg` (2392×1344) | [`iso/live-build/config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fuji.jpg`](iso/live-build/config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fuji.jpg) | **Sin identificar.** Ilustración al estilo ukiyo-e (monte Fuji y la gran ola) elegida por Juan José Duque y descargada de Pinterest el 2026-12-02 | 2026-12-02 | **Sin determinar** |
+| `usr/share/backgrounds/nimbo/nimbo-fuji.jpg` (1920×1080) | [`iso/live-build/config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fuji.jpg`](iso/live-build/config/includes.chroot/usr/share/backgrounds/nimbo/nimbo-fuji.jpg) | **Sin identificar.** Ilustración al estilo ukiyo-e (monte Fuji y la gran ola) elegida por Juan José Duque y descargada de Pinterest el 2026-12-02 | 2026-12-02 | **Sin determinar** |
 
-- SHA-256 `2d93803f0e21f528f263c6c81893a0abe5b83628e71fbbd5f98c4e40e6d7ab8b`, sin metadatos de autoría.
+- SHA-256 `6b04b9d8655327be50a8bedbae6cbbb41b293f9c436513d1d1995c63474e2b60`: reducida a 1920×1080 (Lanczos,
+  calidad 90, sin metadatos) desde la descarga original de 2392×1344, SHA-256
+  `2d93803f0e21f528f263c6c81893a0abe5b83628e71fbbd5f98c4e40e6d7ab8b`, que no traía metadatos de autoría.
 - **Pendiente:** identificar al autor y la licencia, o sustituirla por una obra con licencia libre, antes
   de cualquier distribución más allá de la presentación. Es la única pieza de la ISO sin procedencia
   comprobable.

@@ -8,9 +8,11 @@
 # sobrevive a una actualización del paquete.
 #
 # Qué exige:
-#   - /usr/share/backgrounds/nimbo/nimbo-fuji.jpg: JPEG de al menos 1920×1080 y 16:9 (elegido por
-#     Juan José el 2-dic); xfdesktop lo abre aunque el nombre desviado acabe en .svg, porque
-#     gdk-pixbuf reconoce el formato por el contenido (comprobado en bookworm);
+#   - /usr/share/backgrounds/nimbo/nimbo-fuji.jpg (elegido por Juan José el 2-dic): JPEG de
+#     exactamente 1920×1080, sin metadatos Exif. Más grande no se ve mejor y xfdesktop lo
+#     descomprime entero en memoria: a 2392×1344 la RAM en reposo llegó a 497 MiB (techo 500);
+#     xfdesktop lo abre aunque el nombre desviado acabe en .svg, porque gdk-pixbuf reconoce el
+#     formato por el contenido (comprobado en bookworm);
 #   - el hook 0120 desvía xfce-shapes.svg con --rename y deja en su lugar un enlace al nuestro;
 #   - CREDITOS.md registra la autoría;
 #   - todo versionado.
@@ -33,18 +35,19 @@ echo "== el fondo"
 if [ -f "$IMG" ]; then
     tipo="$(file -b --mime-type "$IMG")"
     [ "$tipo" = image/jpeg ] && ok "JPEG" || falla "no es JPEG: $tipo"
-    python3 -I - "$IMG" <<'PY' && ok "al menos 1920×1080 y 16:9" || falla "resolución o proporción"
+    python3 -I - "$IMG" <<'PY' && ok "1920×1080 y sin Exif" || falla "resolución o metadatos"
 import struct, sys
 d = open(sys.argv[1], "rb").read()
 i = 2
 while i < len(d):
     m = d[i + 1]
+    if m == 0xE1:
+        assert d[i + 4:i + 8] != b"Exif", "lleva Exif"
     if m in (0xC0, 0xC1, 0xC2):
         h, w = struct.unpack(">HH", d[i + 5:i + 9])
         break
     i += 2 + struct.unpack(">H", d[i + 2:i + 4])[0]
-assert w >= 1920 and h >= 1080, (w, h)
-assert abs(w / h - 16 / 9) < 0.02, (w, h)
+assert (w, h) == (1920, 1080), (w, h)
 PY
     versionado "$IMG" && ok "versionado" || falla "git ignora nimbo-fuji.jpg"
 else
