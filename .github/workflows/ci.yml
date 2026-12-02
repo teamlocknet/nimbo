@@ -151,6 +151,9 @@ jobs:
       - name: LibreOffice en español y sin imágenes remotas
         run: ./iso/live-build/tests/test-ofimatica.sh
 
+      - name: Sortfile del squashfs con rutas con espacios (ADR-002, ADR-024)
+        run: ./iso/live-build/tests/test-auto-build-sortfile.sh
+
       - name: Herramientas de auditoría del set básico (ADR-024)
         run: ./iso/live-build/tests/test-herramientas.sh
 
