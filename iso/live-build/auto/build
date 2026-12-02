@@ -75,20 +75,21 @@ rm -f chroot/var/cache/apt/pkgcache.bin chroot/var/cache/apt/srcpkgcache.bin
 # árbol que produce debootstrap) => se genera aquí desde el chroot real. config/ está
 # en .gitignore, así que no se commitea.
 #
-# Formato del sortfile: «ruta prioridad», separado por un espacio. Los espacios de la
-# RUTA se escriben «\ », que mksquashfs 4.5.1 entiende (comprobado el 1-dic: la entrada se
-# resuelve, se aplica y el resultado es determinista). Wireshark trae
-# /usr/share/wireshark/profiles/No Reassembly/… (ADR-024).
-# Guard fail-loud: barra invertida, tabulador o salto de línea en CUALQUIER parte de la ruta
-# (-path, no -name: un espacio en una carpeta se colaba) no se pueden escapar sin
-# ambigüedad. Preferimos abortar (determinismo primero) a perder el orden en silencio.
+# Formato del sortfile: «ruta prioridad», separado por un espacio. mksquashfs 4.5.1 lee la
+# barra invertida como escape, así que en la RUTA la barra se escribe «\\» y el espacio «\ »
+# (comprobado el 1-dic: la entrada se resuelve, se aplica y el resultado es determinista).
+# Wireshark trae /usr/share/wireshark/profiles/No Reassembly/… (ADR-024) y systemd,
+# system-systemd\x2dcryptsetup.slice, que sin escapar se ignoraba con «Cannot stat».
+# Guard fail-loud: un tabulador o un salto de línea en CUALQUIER parte de la ruta (-path, no
+# -name: un espacio en una carpeta se colaba) no se pueden escapar sin ambigüedad. Preferimos
+# abortar (determinismo primero) a perder el orden en silencio.
 # Test: tests/test-auto-build-sortfile.sh.
 tab="$(printf '\t')"
 nl="$(printf '\nx')"; nl="${nl%x}"
-if find chroot -xdev \( -path '*\\*' -o -path "*${tab}*" -o -path "*${nl}*" \) -print -quit | grep -q .; then
-    echo "ERROR (auto/build): hay rutas con barra invertida, tabulador o salto de línea en el" >&2
-    echo "  rootfs; el sortfile de mksquashfs no las admite. Abortando (determinismo primero)." >&2
-    find chroot -xdev \( -path '*\\*' -o -path "*${tab}*" -o -path "*${nl}*" \) >&2
+if find chroot -xdev \( -path "*${tab}*" -o -path "*${nl}*" \) -print -quit | grep -q .; then
+    echo "ERROR (auto/build): hay rutas con tabulador o salto de línea en el rootfs; el" >&2
+    echo "  sortfile de mksquashfs no las admite. Abortando (determinismo primero)." >&2
+    find chroot -xdev \( -path "*${tab}*" -o -path "*${nl}*" \) >&2
     exit 1
 fi
 
@@ -96,9 +97,9 @@ mkdir -p config/rootfs
 # %p arranca en «chroot/...», que es exactamente como mksquashfs recorre su dir fuente.
 # Prioridad 0 para todos: al estar TODOS listados, el orden lo fija el sortfile (no el
 # readdir). LC_ALL=C => orden de bytes estable e independiente del locale. Se ordena ANTES
-# de escapar: sin espacios en las rutas, el sortfile sale idéntico al de siempre. El sed
-# escapa todos los espacios y devuelve el último (« 0», el separador) a su forma.
-find chroot -xdev -type f -printf '%p 0\n' | LC_ALL=C sort | sed 's/ /\\ /g; s/\\ 0$/ 0/' \
+# de escapar. El sed dobla las barras, escapa todos los espacios y devuelve el último
+# (« 0», el separador) a su forma.
+find chroot -xdev -type f -printf '%p 0\n' | LC_ALL=C sort | sed 's/\\/\\\\/g; s/ /\\ /g; s/\\ 0$/ 0/' \
     > config/rootfs/squashfs.sort
 echo ">> auto/build: squashfs.sort generado con $(wc -l < config/rootfs/squashfs.sort) entradas"
 

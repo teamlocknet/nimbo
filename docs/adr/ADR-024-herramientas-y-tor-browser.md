@@ -126,9 +126,10 @@ aparecen son bibliotecas cliente (`mysql-common`, `libssh`).
     especiales (sin setuid nuevos; `dumpcap` solo para root).
   - **Wireshark trae rutas con espacios** (`profiles/No Reassembly/…`) y el sortfile del squashfs
     (ADR-002) no las admitía: el primer build de CI se paró en mksquashfs. `auto/build` escribe
-    ahora el espacio como `\ ` (comprobado en mksquashfs 4.5.1: se resuelve, se aplica y es
-    determinista) y su guardia mira la ruta entera. Un árbol sin espacios da el mismo sortfile
-    de antes (`test-auto-build-sortfile.sh`).
+    ahora el espacio como `\ ` y la barra invertida como `\\` (comprobado en mksquashfs 4.5.1:
+    se resuelve, se aplica y es determinista) y su guardia mira la ruta entera. De paso aparece
+    que `system-systemd\x2dcryptsetup.slice` (systemd) se ignoraba desde siempre con «Cannot
+    stat»: ahora entra en el orden (`test-auto-build-sortfile.sh`).
 - **No cambia:** `v1.0.0`; el modo Tor y `nimbo-leakcheck` siguen igual.
 
 ## Fecha
