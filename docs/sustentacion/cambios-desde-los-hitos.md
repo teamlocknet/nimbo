@@ -25,7 +25,7 @@ dice esta página**.
 | 10 | Acta (H1), recursos de software | «WireGuard / Tailscale» | Solo WireGuard | Tailscale añade un servidor de coordinación (alojado o propio, con Headscale): otra infraestructura fuera del alcance. [ADR-011](../adr/ADR-011-red-privada-wireguard.md) eligió WireGuard directo entre dos pares |
 | 11 | Todos | Se entrega «nimbo 1.0» el 30-nov-2026 | Se publicaron `v1.0.0` (20-nov) y **`v1.1.0` (2-dic)**, las dos firmadas. La presentación final es el 3-dic | `v1.1.0` es la 1.0 con lo de las filas 2 a 7 |
 | 12 | Acta, objetivo general | Versión validada por un Design Partner con el 70 % de sus hallazgos resueltos | **Pendiente:** no se consiguió un Design Partner externo. Cada módulo tiene su guía (RNF-06 🟡) | Causa externa; se declara tal cual |
-| 13 | Documentos de H1 a H3 | El nombre «nimbo» como provisional | **`nimbo` es el nombre definitivo** (1-dic) | [ADR-000](../adr/ADR-000-codename-y-nombre.md) |
+| 13 | Nombre de la carpeta del proyecto en Drive | «Proyecto Veldora / NEXUS», los nombres candidatos del inicio | **`nimbo` es el nombre definitivo** (1-dic); los documentos de los hitos ya usan «nimbo» | [ADR-000](../adr/ADR-000-codename-y-nombre.md) |
 
 ## Lo que no cambió
 
