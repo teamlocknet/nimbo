@@ -15,10 +15,10 @@ import zipfile
 import release as verifier
 
 REPO = "teamlocknet/nimbo"
-EVIDENCE = "repro/evidencia/2026-11-20-qemu-instalado-94f9b8f.md"
-EXPECTED_SHA = "94f9b8fec60938baccae984f891cc3ac6960e109"
-EXPECTED_HASH = "63eeb31a33c4a9d4a6597573a6f567d66b6afbbb207286ae7920197414cc0f10"
-EXPECTED_TAG = "v1.0.0"
+EVIDENCE = "repro/evidencia/2026-12-02-qemu-instalado-a1518f1.md"
+EXPECTED_SHA = "a1518f1962d82ecec0d2ac31ccd9c731f7b26f71"
+EXPECTED_HASH = "8f965b0a6f4d2e1736a4f563f42357d0a394922696c65b8f8ccb3dd791b2e30d"
+EXPECTED_TAG = "v1.1.0"
 
 
 class GitHub:
