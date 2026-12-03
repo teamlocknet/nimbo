@@ -2,7 +2,8 @@
 
 **Corte:** 2-dic-2026. **Fuente de los criterios:** documento "Requisitos de sistema" (15 RF y
 7 RNF). **Versión:** `v1.1.0`, commit `a1518f1`, ISO `8f965b0a…e30d`. La versión anterior,
-`v1.0.0` (commit `94f9b8f`, ISO `63eeb31a…0f10`), sigue publicada.
+`v1.0.0` (commit `94f9b8f`, ISO `63eeb31a…0f10`), sigue publicada. Lo que cambió desde los
+documentos de los hitos está en [Cambios respecto a los hitos](cambios-desde-los-hitos.md).
 
 | Estado | Significa | Requisitos |
 |---|---|---|

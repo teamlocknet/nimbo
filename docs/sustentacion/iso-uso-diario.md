@@ -51,6 +51,10 @@ RAM y hermetismo en VM. Juan José lo vio con los ojos en la VM antes de mergear
 4. **El fondo a 2392×1344 llevaba la RAM a 497 MiB.** A 1920×1080 bajó unos 40 MiB.
 5. **El test del repositorio APT esperaba 5 paquetes;** desde la bienvenida son 6. Estaba latente
    porque ese workflow solo corre al cambiar `release/` o `apt-repo/` (#136).
+6. **John the Ripper está en `/usr/sbin`,** fuera del PATH del usuario: en `v1.1.0` su entrada del
+   menú responde «john: not found». Funciona con `/usr/sbin/john`. Se encontró al verificar ADR-024
+   sobre la ISO publicada; el arreglo va en la siguiente versión
+   ([evidencia](../../repro/evidencia/2026-12-02-adr024-herramientas-a1518f1.md)).
 
 ## Lo que se paga, dicho tal cual
 
@@ -67,6 +71,7 @@ RAM y hermetismo en VM. Juan José lo vio con los ojos en la VM antes de mergear
 
 ## Lo que falta
 
+- Corregir el lanzador de John (ruta completa) en la siguiente versión.
 - Identificar la licencia de los fondos o sustituirlos por obras libres.
 - Probar el Wi-Fi y el Bluetooth en un portátil real (en VM se simularon).
 
