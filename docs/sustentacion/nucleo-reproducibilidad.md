@@ -22,18 +22,26 @@
 | Sistema instalado | `verificar-instalado --secure-boot`: cifrado, arranque, autologin, paquetes y módulos |
 | Sin internet | VM **sin tarjeta de red**: instalación completa y uso de cada módulo |
 
-## Qué se midió sobre `v1.0.0`
+## Qué se midió sobre `v1.1.0` (2-dic)
 
 | Medida | Resultado |
 |---|---|
-| Reproducibilidad | **MATCH ×2**: `63eeb31a…0f10` en las dos compilaciones |
-| Tamaño de la ISO | **546 MiB** |
-| RAM en reposo | Live **376 MiB** · Instalado **395 MiB** (límite: 500 MB) |
-| Hermetismo live | **0 sospechosos, 0 puertos** (12 paquetes, todos de arranque de la tarjeta) |
-| Hermetismo instalado | **0 DNS, 0 NTP, 0 web, 0 SYN** (2 paquetes IPv6 de enlace) |
-| Instalación cifrada con Secure Boot | `verificar-instalado`: **0 fallos** |
+| Reproducibilidad | **MATCH ×2**: `8f965b0a…e30d` en las dos compilaciones (run `47000355854`) |
+| Tamaño de la ISO | **1021 MiB** (LibreOffice, Wi-Fi/Bluetooth con su firmware, herramientas y Tor Browser) |
+| RAM en reposo | Live **461 / 473 / 475 MiB** (tres arranques) · Instalado **490 MiB** (límite: 500 MB). **El margen es pequeño** |
+| Hermetismo live | **0 paquetes, 0 puertos** en 120 s: ni siquiera DHCP (en `v1.0.0` fueron 12 paquetes, todos de arranque de la tarjeta) |
+| Hermetismo instalado | Ningún puerto fuera de loopback (`verificar-instalado`, sección 4). Esta vez no se capturó el tráfico del instalado |
+| Instalación cifrada con Secure Boot | `verificar-instalado`: **28 de 28, 0 fallos**; Wi-Fi: `probar-wifi.sh` sin fallos |
+
+## Qué se midió sobre `v1.0.0` (20 y 21-nov) y no se repitió en `v1.1.0`
+
+| Medida | Resultado |
+|---|---|
+| Reproducibilidad | **MATCH ×2**: `63eeb31a…0f10`, 546 MiB |
+| RAM en reposo | Live **376 MiB** · Instalado **395 MiB** |
+| Hermetismo instalado (captura) | **0 DNS, 0 NTP, 0 web, 0 SYN** (2 paquetes IPv6 de enlace) |
 | Instalación sin cifrar con Secure Boot | `verificar-instalado`: **0 fallos**, 388 MiB en reposo |
-| Licencias | 557 paquetes instalados y 38 en el pool, **todos en `main`** |
+| Licencias | 557 paquetes instalados y 38 en el pool, **todos en `main`**. **En `v1.1.0` ya no es así:** trae firmware no libre para el Wi-Fi (ADR-023) y fondos sin licencia identificada ([ISO de uso diario](iso-uso-diario.md)) |
 
 ## Hallazgos
 
@@ -54,7 +62,8 @@
 - **Hardware real:** todo lo anterior se midió en QEMU.
 - RNF-03 se midió sobre la ISO de #89 (`7d0da21c`), no sobre la del release.
 
-*Evidencia:* `repro/evidencia/2026-11-20-qemu-instalado-94f9b8f.md`,
+*Evidencia:* `repro/evidencia/2026-12-02-qemu-instalado-a1518f1.md`,
+`repro/evidencia/2026-11-20-qemu-instalado-94f9b8f.md`,
 `repro/evidencia/2026-11-21-qemu-sincifrar-94f9b8f.md`,
 `repro/evidencia/2026-11-21-live-y-licencias-v1.0.0.md`,
 `repro/evidencia/2026-11-16-rnf03-sin-red.md`,

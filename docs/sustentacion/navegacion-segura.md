@@ -98,7 +98,9 @@ ISO de `main` `eb3bc36` (`b0df8d62…`, MATCH ×2), instalada con Calamares cifr
 ## Lo que falta
 
 Nada de RF-NAV-01/02. El aviso de fuga se midió sobre la ISO `42e95ae` con `nimbo-nav` 0.1.4-1; la
-versión de `v1.0.0` (0.1.5-1) solo añade el aviso del lanzador (#107).
+versión de `v1.0.0` (0.1.5-1) solo añade el aviso del lanzador (#107). `v1.1.0` lleva el mismo
+`nimbo-nav` 0.1.5-1 y añade **Tor Browser** (ADR-024), que sale siempre por este mismo modo Tor y
+bajo el mismo cortafuegos y `nimbo-leakcheck`; RF-NAV-02 no se ha vuelto a medir con él.
 
 *Evidencia:* `packages/nimbo-nav/evidencia/2026-11-10-vm-rf-nav-01.md` (VM Debian),
 `packages/nimbo-nav/evidencia/2026-11-16-iso-rf-nav.md` (ISO instalada),

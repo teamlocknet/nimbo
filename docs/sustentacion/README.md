@@ -7,6 +7,7 @@ al pie de cada página). Lo que todavía no se ha medido sobre la ISO integrada 
 | Página | Requisitos |
 |---|---|
 | [**Matriz de trazabilidad**](matriz-trazabilidad.md) | Los 22 requisitos, con su estado y su evidencia |
+| [**Cambios respecto a los documentos de los hitos**](cambios-desde-los-hitos.md) | Qué cambió desde los entregables de Drive y por qué |
 | [Navegación segura](navegacion-segura.md) | RF-NAV-01, RF-NAV-02 |
 | [Endurecimiento del sistema (3B.2)](endurecimiento-3b2.md) | RF-CORE-04 |
 | [Actualización sin conexión](actualizacion-sin-conexion.md) | RF-UPD-01 |
@@ -15,6 +16,7 @@ al pie de cada página). Lo que todavía no se ha medido sobre la ISO integrada 
 | [Auditoría con evidencia](auditoria.md) | RF-AUD-01 a RF-AUD-04 |
 | [Red privada del equipo](red-privada.md) | RF-RED-01 |
 | [Distribución firmada](distribucion.md) | RF-DIST-01 |
+| [ISO de uso diario](iso-uso-diario.md) | Más allá de los requisitos: bienvenida, Wi-Fi y Bluetooth, herramientas, Tor Browser (RNF-04 🟡) |
 
 Las páginas de navegación, endurecimiento y actualización son obra de **Emmanuel Cardozo**
 ([créditos](../../CREDITOS.md)).
@@ -26,10 +28,17 @@ parámetro, un falso positivo de DHCP. Encontrarlos y corregirlos con evidencia 
 
 ## Versión que se presenta
 
-[`v1.0.0`](https://github.com/teamlocknet/nimbo/releases/tag/v1.0.0): commit `94f9b8f`, ISO
-`63eeb31a33c4a9d4a6597573a6f567d66b6afbbb207286ae7920197414cc0f10`. Instalada en QEMU con Secure
-Boot y LUKS el 20-nov: `verificar-instalado` 0 fallos, `verify-hardening` 0 de 44 y 395 MiB en
-reposo ([evidencia](../../repro/evidencia/2026-11-20-qemu-instalado-94f9b8f.md)).
+[`v1.1.0`](https://github.com/teamlocknet/nimbo/releases/tag/v1.1.0), publicada y firmada el 2-dic:
+commit `a1518f1`, ISO `8f965b0a6f4d2e1736a4f563f42357d0a394922696c65b8f8ccb3dd791b2e30d`, con
+MATCH ×2. Instalada en QEMU con Secure Boot y LUKS el 2-dic: `verificar-instalado` 28 de 28, 0
+fallos, `verify-hardening` 0 de 44 y 490 MiB en reposo
+([evidencia](../../repro/evidencia/2026-12-02-qemu-instalado-a1518f1.md)). Lo que trae de más frente a `v1.0.0`
+está en [ISO de uso diario](iso-uso-diario.md).
+
+La versión anterior, [`v1.0.0`](https://github.com/teamlocknet/nimbo/releases/tag/v1.0.0)
+(commit `94f9b8f`, ISO `63eeb31a…0f10`), sigue publicada. Varias medidas de esta carpeta se
+hicieron sobre ella o sobre commits anteriores; la [matriz](matriz-trazabilidad.md) dice sobre qué
+ISO se midió cada requisito.
 
 ## Huella de la clave de release
 

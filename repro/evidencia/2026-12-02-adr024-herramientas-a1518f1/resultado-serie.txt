@@ -1,0 +1,41 @@
+ADR024MARK_INI
+6.1.0-52-amd64
+## getcap dumpcap:
+getcap_rc=0
+## nmap:
+Nmap version 7.93 ( https://nmap.org )
+mass_dns: warning: Unable to determine any DNS servers. Reverse DNS is disabled. Try using --system-dns or specify valid servers with --dns-servers
+Not shown: 1024 closed tcp ports (conn-refused)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.07 seconds
+## tcpdump:
+tcpdump version 4.99.3
+[   97.466935] device lo entered promiscuous mode
+[  102.465487] device lo left promiscuous mode
+0 packets received by filter
+0 packets dropped by kernel
+## dumpcap (motor de captura de Wireshark):
+[  102.589586] alg: No test for fips(ansi_cprng) (fips_ansi_cprng)
+[  102.716809] Bluetooth: Core ver 2.22
+[  102.717245] NET: Registered PF_BLUETOOTH protocol family
+[  102.717718] Bluetooth: HCI device and connection manager initialized
+[  102.718267] Bluetooth: HCI socket layer initialized
+[  102.718705] Bluetooth: L2CAP socket layer initialized
+[  102.719159] Bluetooth: SCO socket layer initialized
+1. any
+2. lo (Loopback)
+3. bluetooth-monitor
+4. nflog
+5. nfqueue
+ii  wireshark      4.0.17-0+deb12u3 amd64        network tra
+## netcat john hydra sqlmap:
+/usr/bin/nc
+/usr/bin/hydra
+/usr/bin/sqlmap
+## sockets tras usarlas:
+Netid  State  Recv-Q  Send-Q   Local Address:Port   Peer Address:Port  Process  
+## Tor Browser con el modo Tor apagado:
+nimbo-tor: modo Tor inactivo
+nimbo-tor-browser: Tor Browser sale por el modo Tor de nimbo, que está apagado. Enciéndelo en una terminal con: sudo nimbo-tor on
+tor_browser_rc=1
+ADR024MARK_FIN

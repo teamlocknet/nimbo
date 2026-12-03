@@ -15,7 +15,7 @@ ventana; las de terminal abren su ayuda.
 | **tcpdump** | Capturar tráfico desde la terminal | `sudo tcpdump -i any -w captura.pcap` |
 | **Nmap** | Descubrir equipos y servicios en una red | `nmap 192.168.1.0/24` |
 | **Netcat** | Abrir conexiones a mano, probar un puerto | `nc -vz 192.168.1.10 22` |
-| **John the Ripper** | Probar la fuerza de contraseñas (por CPU) | `john hashes.txt` |
+| **John the Ripper** | Probar la fuerza de contraseñas (por CPU) | `/usr/sbin/john hashes.txt` |
 | **Hydra** | Probar contraseñas contra servicios de red | `hydra -l usuario -P lista.txt ssh://192.168.1.10` |
 | **sqlmap** | Buscar inyección SQL en una web | `sqlmap -u "http://objetivo/pagina?id=1"` |
 
@@ -27,6 +27,9 @@ ventana; las de terminal abren su ayuda.
   y nimbo no da ese permiso a usuarios normales.
 - **Ninguna herramienta arranca sola ni deja puertos abiertos.** El hermetismo en reposo no
   cambia.
+- **John va con la ruta completa** (`/usr/sbin/john`): Debian lo instala fuera del PATH del
+  usuario, y en `v1.1.0` su entrada del menú responde «john: not found». Se corrige en la
+  siguiente versión.
 - **Sin `hashcat`:** pesaba cerca de 474 MiB y necesita GPU; `john` cubre las contraseñas por
   CPU.
 - **Guarda lo que encuentres como evidencia** con `nimbo-audit capture`
