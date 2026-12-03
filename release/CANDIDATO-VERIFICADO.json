@@ -1,11 +1,11 @@
 {
-  "commit": "94f9b8fec60938baccae984f891cc3ac6960e109",
-  "build_run": 44654170836,
-  "repro_run": 44654170829,
-  "iso_sha256": "63eeb31a33c4a9d4a6597573a6f567d66b6afbbb207286ae7920197414cc0f10",
-  "iso_bytes": 572522496,
+  "commit": "a1518f1962d82ecec0d2ac31ccd9c731f7b26f71",
+  "build_run": 47000355641,
+  "repro_run": 47000355854,
+  "iso_sha256": "8f965b0a6f4d2e1736a4f563f42357d0a394922696c65b8f8ccb3dd791b2e30d",
+  "iso_bytes": 1070596096,
   "match": true,
   "distinct_boot_ids": true,
-  "qemu": "Evidencia versionada en main (#108), bloque NIMBO_APROBACION_QEMU; verificar-instalado OK, 0 fallos, Secure Boot exigido",
-  "qemu_evidence_url": "https://github.com/teamlocknet/nimbo/blob/a235640d468181e4c25f90359d427e9c04c7e958/repro/evidencia/2026-11-20-qemu-instalado-94f9b8f.md"
+  "qemu": "Evidencia versionada en main, bloque NIMBO_APROBACION_QEMU; verificar-instalado OK, 0 fallos, Secure Boot exigido",
+  "qemu_evidence_url": "https://github.com/teamlocknet/nimbo/blob/7c1ca923df943d9f5f70e60c9b8fcfb7f2b23a58/repro/evidencia/2026-12-02-qemu-instalado-a1518f1.md"
 }
