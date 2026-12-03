@@ -1,7 +1,7 @@
 # nimbo
 
 Sistema operativo de ciberseguridad basado en Debian — proyecto de grado del grupo
-**LockNet**. _Codename interno: `nimbo`, provisional_ (ver
+**LockNet**. `nimbo` es el nombre definitivo (decidido el 1-dic-2026; ver
 [ADR-000](docs/adr/ADR-000-codename-y-nombre.md)).
 
 ## Organización del repositorio
@@ -9,7 +9,7 @@ Sistema operativo de ciberseguridad basado en Debian — proyecto de grado del g
 - `docs/` — documentación: ADRs, documento maestro y manuales.
 - `iso/` — construcción de la imagen: `live-build`, `xfce4`, `calamares`.
 - `packages/` — paquetes propios: `nimbo-audit`, `nimbo-nav`, `nimbo-net`, `nimbo-red`,
-  `nimbo-update-offline`.
+  `nimbo-update-offline`, `nimbo-bienvenida`.
 - `security/` — `luks-tpm`, `air-gapped`, `hardening`.
 - `repro/` — compilaciones reproducibles.
 - `apt-repo/` — repositorio APT de distribución.
@@ -41,7 +41,9 @@ la ISO **no basta por sí sola**: su huella tiene que coincidir con esta.
 El código propio de este repositorio se distribuye bajo **GPL-3.0-or-later**: texto
 completo en [`LICENSE`](LICENSE). La ISO agrega además paquetes de Debian, cada uno con
 su propia licencia (ver `/usr/share/doc/*/copyright` dentro del sistema).
-Procedencia de los recursos gráficos (branding del instalador): [`CREDITOS.md`](CREDITOS.md).
+Procedencia de los recursos gráficos (branding del instalador y fondos de escritorio):
+[`CREDITOS.md`](CREDITOS.md). Los cinco fondos de escritorio tienen autoría y licencia sin
+identificar; está escrito allí.
 
 ## Referencias
 
@@ -50,14 +52,26 @@ Procedencia de los recursos gráficos (branding del instalador): [`CREDITOS.md`]
 - Documento maestro histórico (v2.0, desactualizado):
   [`docs/documento-maestro/`](docs/documento-maestro/)
 
-## Estado (22-nov-2026)
+## Estado (2-dic-2026)
 
-[`v1.0.0`](https://github.com/teamlocknet/nimbo/releases/tag/v1.0.0) está publicado y firmado:
-commit `94f9b8f`, ISO `63eeb31a…0f10`, con el mismo SHA-256 en dos compilaciones independientes
-e instalada en QEMU con Secure Boot y LUKS
-([evidencia](repro/evidencia/2026-11-20-qemu-instalado-94f9b8f.md)). El repositorio APT `v1.0.0`
-está publicado, firmado y validado en una VM limpia
-([evidencia](apt-repo/evidencia/2026-11-22-v1.0.0/RESULTADOS.md)).
+[`v1.1.0`](https://github.com/teamlocknet/nimbo/releases/tag/v1.1.0) es el release vigente,
+publicado y firmado el 2-dic: commit `a1518f1`, ISO `8f965b0a…e30d` (1 070 596 096 bytes), con
+el mismo SHA-256 en dos compilaciones independientes e instalada en QEMU con Secure Boot y LUKS
+([evidencia](repro/evidencia/2026-12-02-qemu-instalado-a1518f1.md)). Frente a `v1.0.0` trae:
+
+- escritorio usable, sonido y LibreOffice;
+- bienvenida con el manual de uso (ADR-022);
+- Wi-Fi y Bluetooth a demanda, apagados al arrancar (ADR-023);
+- sesión live en español;
+- herramientas de auditoría en el menú «Auditoría» y Tor Browser, siempre por el modo Tor
+  (ADR-024);
+- fondos de escritorio propios.
+
+[`v1.0.0`](https://github.com/teamlocknet/nimbo/releases/tag/v1.0.0) (commit `94f9b8f`, ISO
+`63eeb31a…0f10`, [evidencia](repro/evidencia/2026-11-20-qemu-instalado-94f9b8f.md)) sigue
+publicado. El repositorio APT sigue en `v1.0.0`: publicado, firmado y validado en una VM limpia
+([evidencia](apt-repo/evidencia/2026-11-22-v1.0.0/RESULTADOS.md)); los paquetes de `v1.1.0` no
+se han publicado allí.
 
 Pendiente:
 

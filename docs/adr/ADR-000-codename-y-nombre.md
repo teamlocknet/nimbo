@@ -1,6 +1,6 @@
 # ADR-000 — Codename y nombre del proyecto
 
-**Estado:** Aceptado
+**Estado:** Aceptado. Actualizado el 2-dic: `nimbo` pasa a ser el nombre definitivo (ver al final).
 
 ## Contexto
 
@@ -36,3 +36,14 @@ que reemplazará o complementará a este.
 ## Fecha
 
 2026-09-03
+
+## Actualización (1-dic-2026): `nimbo` es el nombre definitivo
+
+Juan José decidió el 1-dic-2026 que el nombre definitivo del proyecto es **`nimbo`**. Con eso
+se cierra la decisión D1 y los candidatos heredados (VELDORA, NEXUS) quedan descartados.
+
+- No hace falta el find-and-replace previsto: el slug ya es el nombre.
+- Lo que este ADR decía de `nimbo` como «desechable» y «prestado» deja de aplicarse. La regla
+  de un solo slug en todas partes se mantiene.
+- No hace falta un ADR nuevo: la decisión cabe en este, que pasa de registrar un codename a
+  registrar el nombre.
