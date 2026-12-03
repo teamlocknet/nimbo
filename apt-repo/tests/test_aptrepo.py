@@ -59,7 +59,7 @@ class AptTests(unittest.TestCase):
     def verify(self,site,**kw):return apt.verify_tree(site,signed=True,expected=self.primary,**kw)
 
     def test_real_aptly_and_two_real_signatures(self):
-        info=self.verify(self.signed);self.assertEqual(len(info["packages"]),5)
+        info=self.verify(self.signed);self.assertEqual(len(info["packages"]),len(apt.modules()))  # uno por módulo de modulos.list (6 desde #127)
     def test_exact_30_days(self):
         f=apt.paragraphs((self.signed/"apt/dists/bookworm/Release").read_text())[0]
         self.assertEqual((apt.email.utils.parsedate_to_datetime(f["Valid-Until"])-apt.email.utils.parsedate_to_datetime(f["Date"])).total_seconds(),30*86400)
