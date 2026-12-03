@@ -1,3 +1,10 @@
+nimbo-bienvenida (0.1.1-1) unstable; urgency=medium
+
+  * El manual explica el Wi-Fi y el Bluetooth a demanda (ADR-023), Tor Browser y
+    las herramientas del menú «Auditoría» (ADR-024), y dónde cambiar el fondo.
+
+ -- Juan José Duque <jd1020157@gmail.com>  Wed, 02 Dec 2026 18:30:00 -0500
+
 nimbo-bienvenida (0.1.0-1) unstable; urgency=medium
 
   * Paquete inicial: recorrido de bienvenida y manual de usuario (ADR-022).

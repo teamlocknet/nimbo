@@ -51,6 +51,18 @@ PAGINAS = (
         ordenes=("sudo nimbo-red on", "sudo nimbo-red off"),
     ),
     Pagina(
+        id="wifi",
+        titulo="Wi-Fi y Bluetooth, también a demanda",
+        icono="network-wireless",
+        texto=(
+            "El Wi-Fi y el Bluetooth arrancan apagados, siempre: al reiniciar, vuelven a quedar "
+            "apagados.\n\n"
+            "Para el Wi-Fi, haz clic derecho en el icono de red de la barra, elige «Activar "
+            "inalámbrica» y después tu red. Para el Bluetooth, abre «Gestor de conexiones "
+            "Bluetooth» en Configuración."
+        ),
+    ),
+    Pagina(
         id="navegacion",
         titulo="Navegar seguro",
         icono="web-browser",
@@ -58,11 +70,26 @@ PAGINAS = (
             "«Navegador seguro», en la barra, es Firefox sin telemetría y con las protecciones "
             "de nimbo.\n\n"
             "Si no quieres que el sitio sepa desde dónde navegas, enciende el modo Tor y abre "
-            "«Navegar por Tor»: la conexión pasa por tres intermediarios. Si algo intenta salir "
-            "por fuera de Tor, nimbo lo bloquea y te avisa. Cierra el navegador de Tor antes de "
-            "apagar el modo."
+            "Tor Browser (en el menú, o con la orden de abajo): la conexión pasa por tres "
+            "intermediarios. Solo abre con el modo Tor encendido, y si algo intenta salir por "
+            "fuera de Tor, nimbo lo bloquea y te avisa. Cierra Tor Browser antes de apagar el "
+            "modo."
         ),
-        ordenes=("sudo nimbo-tor on", "nimbo-navegar-tor", "sudo nimbo-leakcheck", "sudo nimbo-tor off"),
+        ordenes=("sudo nimbo-tor on", "nimbo-tor-browser", "sudo nimbo-leakcheck", "sudo nimbo-tor off"),
+    ),
+    Pagina(
+        id="herramientas",
+        titulo="Herramientas de auditoría",
+        icono="utilities-terminal",
+        texto=(
+            "En el menú, el apartado «Auditoría» reúne las herramientas: Wireshark y tcpdump "
+            "para ver el tráfico, Nmap para descubrir equipos y servicios, Netcat para "
+            "conexiones a mano, John y Hydra para probar contraseñas y sqlmap para inyección "
+            "SQL. Úsalas solo contra sistemas que tengas permiso de auditar.\n\n"
+            "Recuerda que nimbo arranca sin red: enciéndela antes. Para capturar tráfico hace "
+            "falta sudo."
+        ),
+        ordenes=("sudo nimbo-red on", "nmap 192.168.1.0/24", "sudo tcpdump -i any", "sudo wireshark"),
     ),
     Pagina(
         id="auditoria",
@@ -114,7 +141,7 @@ PAGINAS = (
         texto=(
             "La tecla Super (la del logo) abre el menú de aplicaciones. Para documentos, hojas "
             "de cálculo y presentaciones tienes LibreOffice; los textos, PDF e imágenes se abren "
-            "con doble clic.\n\n"
+            "con doble clic. El fondo se cambia en Configuración → Escritorio.\n\n"
             "Este recorrido es el manual: vuelve a él desde Aplicaciones → Sistema → Bienvenida "
             "y manual."
         ),
