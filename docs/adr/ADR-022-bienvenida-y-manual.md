@@ -1,6 +1,6 @@
 # ADR-022 — Recorrido de bienvenida como manual de usuario (`nimbo-bienvenida`)
 
-**Estado:** Propuesto (28-nov, Juan José eligió la ventana propia) · **Dueño:** Juan José ·
+**Estado:** Aceptado (2-dic: Juan José recorrió las 10 páginas en la ISO de #135 y va en `v1.1.0`; propuesto el 28-nov) · **Dueño:** Juan José ·
 **Origen:** uso de la ISO como un usuario más tras el simulacro del 25-nov
 
 ## Contexto
@@ -44,6 +44,14 @@ lista de módulos de la ISO (ADR-020):
 | Receta | `test-modulos-en-receta.sh`, hook 0185 (`--help` en el chroot) | OK |
 | RAM y hermetismo | `measure-ram-in-qemu.sh`, `verify-hermetismo-in-qemu.sh` | < 500 MB; 0 sospechosos, 0 listeners |
 
+## Verificado (2-dic, `v1.1.0`)
+
+- Lógica: 27 tests en verde en CI tras #135 (que añadió las páginas de Wi-Fi y herramientas).
+- La ventana: Juan José recorrió las 10 páginas en la ISO de CI de #135 («todo está bien, perfecto»).
+- Receta y hook 0185: la ISO de `v1.1.0` compila con MATCH ×2.
+- RAM y hermetismo de `v1.1.0` (con la bienvenida abierta): 461 / 473 / 475 MiB; 0 paquetes y 0
+  puertos ([evidencia](../../repro/evidencia/2026-12-02-qemu-instalado-a1518f1.md)).
+
 ## Consecuencias
 
 - **Gana:** el manual va dentro del sistema y se ve al primer inicio; sirve para la sustentación
@@ -52,7 +60,8 @@ lista de módulos de la ISO (ADR-020):
   cierra y no queda nada en reposo). El texto hay que mantenerlo a la par de los módulos; el test
   de órdenes avisa si una desaparece.
 - **Pendiente:** el icono es el genérico del tema; un logo propio llega con el nombre real (D1).
-  Cuando entren el Wi-Fi y el Bluetooth (ADR-023), la página de red se actualiza.
+  Cuando entren el Wi-Fi y el Bluetooth (ADR-023), la página de red se actualiza (hecho en #135:
+  página propia de Wi-Fi y Bluetooth).
 
 ## Fecha
 

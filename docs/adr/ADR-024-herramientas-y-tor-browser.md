@@ -1,7 +1,7 @@
 # ADR-024 — Herramientas de auditoría y Tor Browser en la ISO
 
-**Estado:** Propuesto (decisiones de Juan José del 1-dic; pasa a Aceptado cuando lo vea en la
-VM) · **Dueño:** Juan José (núcleo) · **Relacionado:**
+**Estado:** Aceptado (2-dic: Juan José lo vio en la VM y va en `v1.1.0`; decisiones del 1-dic; ver
+«Verificado») · **Dueño:** Juan José (núcleo) · **Relacionado:**
 [ADR-012](ADR-012-navegacion-segura-tor.md) (modo Tor), [ADR-016](ADR-016-espejo-parcial-snapshot.md)
 (espejo), [ADR-023](ADR-023-wifi-bluetooth-a-demanda.md) (última excepción a «todo de Debian»)
 
@@ -113,6 +113,23 @@ aparecen son bibliotecas cliente (`mysql-common`, `libssh`).
 | Tor Browser sin red | VM sin red: el lanzador descomprime y abre | Abre; no intenta actualizarse |
 | Tor Browser con red | VM con red y modo Tor encendido; con el modo Tor apagado, el lanzador se niega | `check.torproject.org` dice que usa Tor; `nimbo-leakcheck` sin fugas |
 | Herramientas | VM: `nmap`, `tcpdump`, `wireshark` con `sudo` | Arrancan; ninguna deja puertos abiertos |
+
+## Verificado (2-dic)
+
+| Fila | Resultado |
+|---|---|
+| Receta | `test-herramientas.sh` y `test-tor-browser.sh` en verde en CI |
+| Firma y SHA | El test de `tor-browser.sh` rechaza un paquete alterado, uno firmado por otra clave y uno con un SHA-256 distinto del fijado |
+| En reposo no sale nada · RAM · Reproducible | Sobre `v1.1.0`: 0 paquetes y 0 puertos; 461–475 MiB; MATCH ×2 ([evidencia](../../repro/evidencia/2026-12-02-qemu-instalado-a1518f1.md)) |
+| Tor Browser con red | Juan José lo probó en VM con red y el modo Tor (ISO de #133): «todo salió a la perfección». Sin capturas registradas |
+| Tor Browser con el modo Tor apagado | Se niega, código 1, sobre `v1.1.0` ([evidencia](../../repro/evidencia/2026-12-02-adr024-herramientas-a1518f1.md)) |
+| Tor Browser sin red | Superada por la decisión 2.b: solo abre por el modo Tor, que necesita red |
+| Herramientas | `sudo nmap`, `sudo tcpdump` y `sudo dumpcap` funcionan; `dumpcap` sin capacidades; ningún puerto abierto después ([evidencia](../../repro/evidencia/2026-12-02-adr024-herramientas-a1518f1.md)) |
+
+**Hallazgo:** Debian instala `john` en `/usr/sbin`, fuera del PATH del usuario. En `v1.1.0`, la
+entrada «John the Ripper» del menú responde *«john: not found»*; con la ruta completa
+(`/usr/sbin/john`) funciona sin `sudo`. El arreglo (lanzador con la ruta completa y su test) queda
+para la siguiente versión; `v1.1.0` está firmada y no se cambia.
 
 ## Consecuencias
 
