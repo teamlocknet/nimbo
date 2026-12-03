@@ -42,8 +42,8 @@ instalar nada en el sistema.
 
 ## Lo que falta
 
-Nada de RF-RED-01 en máquina virtual. No se ha repetido sobre la ISO exacta de `v1.0.0`, ni en dos
-equipos físicos.
+Nada de RF-RED-01 en máquina virtual. No se ha repetido sobre la ISO exacta de `v1.0.0` ni de `v1.1.0`
+(que lleva el mismo `nimbo-net` 0.1.0-1), ni en dos equipos físicos.
 
 *Evidencia:* `packages/nimbo-net/pruebas/laboratorio/RESULTADOS-INTEGRADA.md` · *Diseño:* ADR-011 ·
 *Manual:* `docs/manuales/red-privada-equipo.md`

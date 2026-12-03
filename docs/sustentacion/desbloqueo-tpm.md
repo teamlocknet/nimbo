@@ -53,7 +53,7 @@ recuperación nunca entra al repositorio.
 - **Hardware con TPM real**, sobre todo que PCR 8 sea estable entre arranques. Todo lo anterior se
   midió en QEMU.
 - El script **no va dentro de la ISO**: se entrega por USB. **El del tag `v1.0.0` es anterior al
-  arreglo; se usa el de `main`.**
+  arreglo; el del tag `v1.1.0` ya lo lleva (#112).**
 - `--con-pin` existe, pero no está validado.
 
 *Evidencia:* `security/luks-tpm/evidencia/2026-11-22-recuperacion-grub-qemu.md`,

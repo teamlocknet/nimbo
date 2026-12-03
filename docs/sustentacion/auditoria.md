@@ -36,7 +36,7 @@ No prueba autenticidad.
 | Evidencia alterada | `MODIFICADO`, código 1 |
 | Evidencia borrada | `AUSENTE`, código 1 |
 | En la ISO instalada (16-nov) | Ciclo completo y alteración detectada |
-| En `v1.0.0` instalada | `nimbo-audit` 0.1.0-1, con `verify` y su manual |
+| En `v1.0.0` y `v1.1.0` instaladas | `nimbo-audit` 0.1.0-1, con `verify` y su manual |
 
 ## Hallazgos
 
